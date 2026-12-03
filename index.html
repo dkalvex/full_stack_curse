@@ -1,0 +1,1412 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ruta Full Stack Junior</title>
+<template id="__bundler_thumbnail"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#13264A"></rect><text x="50" y="60" text-anchor="middle" font-family="monospace" font-size="28" fill="#FFFFFF">FS</text></svg></template>
+<script src="./pensum-data.js"></script>
+<script src="./topic-resources.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500&amp;display=swap">
+<style>
+:root{--bg:#F5F6F8;--surface:#FFFFFF;--surface2:#EEF1F5;--line:#E1E5EB;--ink:#0F1A2E;--muted:#586377;--primary:#13264A;--onPrimary:#FFFFFF;--blue:#2E6BE6;--blueSoft:#E7EEFC;--blueInk:#1F4FB8;--green:#17804F;--greenSoft:#E1F3E9;--amber:#9A5B00;--amberSoft:#FBEFD9;--red:#B23A26;--redSoft:#FBE5E0;--daySoft:#F6EBCB;--nightSoft:#DFE3F3;--code:#F1F4F8}
+[data-theme="dark"]{--bg:#0B111D;--surface:#111A2A;--surface2:#18233A;--line:#24324D;--ink:#E6ECF6;--muted:#9AA7BD;--primary:#DCE6F8;--onPrimary:#0B111D;--blue:#6E9BFF;--blueSoft:#1A2B4D;--blueInk:#A9C3FF;--green:#5CCB93;--greenSoft:#123527;--amber:#F0B35B;--amberSoft:#3A2A10;--red:#F08A78;--redSoft:#3D1A15;--daySoft:#3A3220;--nightSoft:#232C4D;--code:#0E1626}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:'Geist',system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}
+a{color:var(--blueInk);text-decoration:none}
+a:hover{text-decoration:underline}
+input,select,textarea,button{font-family:inherit;color:inherit}
+@media print{[data-noprint]{display:none!important}}
+</style>
+</helmet>
+<sc-if value="{{ showOverlay }}" hint-placeholder-val="{{ false }}"><div onClick="{{ closeNav }}" data-noprint="1" style="position:fixed; inset:0; background:rgba(8,14,26,.45); z-index:40;"></div></sc-if>
+<aside data-noprint="1" style="position:fixed; top:0; left:0; bottom:0; width:256px; transform:translateX({{ sideX }}); transition:transform .2s ease; background:var(--surface); border-right:1px solid var(--line); z-index:50; display:flex; flex-direction:column; overflow-y:auto;">
+  <div style="padding:22px 20px 16px; display:flex; flex-direction:column; gap:14px; border-bottom:1px solid var(--line);">
+    <div style="display:flex; align-items:center; gap:10px;">
+      <div style="width:32px; height:32px; border-radius:8px; background:var(--primary); color:var(--onPrimary); display:flex; align-items:center; justify-content:center; font-family:'Geist Mono',monospace; font-size:13px; font-weight:500;">FS</div>
+      <div style="display:flex; flex-direction:column;">
+        <div style="font-size:14.5px; font-weight:600;">Ruta Full Stack</div>
+        <div style="font-size:12px; color:var(--muted);">Junior · 20 ciclos · 400 h</div>
+      </div>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:6px;">
+      <div style="display:flex; justify-content:space-between; font-size:12px; color:var(--muted);"><span>Temas dominados</span><span style="font-family:'Geist Mono',monospace;">{{ k.topicsPct }}%</span></div>
+      <div style="height:6px; border-radius:6px; background:var(--surface2); overflow:hidden;"><div style="height:100%; width:{{ k.topicsBar }}; background:var(--green);"></div></div>
+    </div>
+  </div>
+  <nav style="padding:12px 10px; display:flex; flex-direction:column; gap:14px; flex:1;">
+    <sc-for list="{{ navGroups }}" as="g" hint-placeholder-count="4">
+      <div style="display:flex; flex-direction:column; gap:2px;">
+        <div style="font-size:11px; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); padding:4px 10px 6px;">{{ g.label }}</div>
+        <sc-for list="{{ g.items }}" as="n" hint-placeholder-count="3">
+          <button onClick="{{ n.go }}" aria-current="{{ n.current }}" style="display:flex; align-items:center; justify-content:space-between; gap:8px; width:100%; text-align:left; border:0; cursor:pointer; padding:8px 10px; border-radius:8px; font-size:14px; background:{{ n.bg }}; color:{{ n.fg }}; font-weight:{{ n.weight }};">
+            <span>{{ n.label }}</span>
+            <span style="font-size:11.5px; font-family:'Geist Mono',monospace; color:var(--muted);">{{ n.badge }}</span>
+          </button>
+        </sc-for>
+      </div>
+    </sc-for>
+  </nav>
+  <div style="padding:14px 16px 20px; border-top:1px solid var(--line); display:flex; flex-direction:column; gap:10px;">
+    <button onClick="{{ toggleTheme }}" style="display:flex; align-items:center; justify-content:space-between; width:100%; padding:9px 12px; border:1px solid var(--line); background:var(--surface2); border-radius:8px; cursor:pointer; font-size:13.5px;">
+      <span>{{ themeLabel }}</span><span style="font-family:'Geist Mono',monospace; font-size:12px; color:var(--muted);">{{ themeIcon }}</span>
+    </button>
+    <div style="font-size:11.5px; color:var(--muted); line-height:1.45;">{{ storageLine }}</div>
+  </div>
+</aside>
+<sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}">
+  <div data-noprint="1" style="position:sticky; top:0; z-index:30; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:10px 14px; background:var(--surface); border-bottom:1px solid var(--line);">
+    <button onClick="{{ toggleNav }}" aria-label="Abrir menú" style="min-width:44px; height:40px; border:1px solid var(--line); background:var(--surface2); border-radius:8px; cursor:pointer; font-size:13px; font-weight:500;">Menú</button>
+    <div style="font-size:14.5px; font-weight:600;">{{ pageTitle }}</div>
+    <button onClick="{{ toggleTheme }}" aria-label="Cambiar tema" style="min-width:44px; height:40px; border:1px solid var(--line); background:var(--surface2); border-radius:8px; cursor:pointer; font-family:'Geist Mono',monospace; font-size:13px;">{{ themeIcon }}</button>
+  </div>
+</sc-if>
+<main style="margin-left:{{ mainMargin }}; padding:{{ mainPad }}; min-height:100vh;">
+<div style="max-width:1120px; margin:0 auto; display:flex; flex-direction:column; gap:24px;">
+<sc-if value="{{ storageWarn }}" hint-placeholder-val="{{ false }}">
+  <div role="alert" style="padding:12px 16px; border-radius:10px; background:var(--amberSoft); color:var(--amber); font-size:13.5px; line-height:1.5;">No se puede guardar en este navegador (almacenamiento local no disponible). Puedes seguir usando la guía y exportar tu progreso desde «Datos y respaldo» antes de cerrar.</div>
+</sc-if>
+
+<sc-if value="{{ vDash }}" hint-placeholder-val="{{ true }}">
+<div style="display:flex; flex-direction:column; gap:20px;">
+  <header style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:16px;">
+    <div style="display:flex; flex-direction:column; gap:6px; min-width:0;">
+      <div style="font-size:12.5px; color:var(--muted); text-transform:capitalize;">{{ todayLong }}</div>
+      <h1 style="margin:0; font-size:28px; font-weight:600; letter-spacing:-0.02em;">Tu ruta Full Stack Junior</h1>
+      <div style="font-size:14.5px; color:var(--muted); text-wrap:pretty;">{{ todayLine }}</div>
+    </div>
+    <div style="display:flex; flex-wrap:wrap; gap:8px;">
+      <button onClick="{{ goLog }}" style="padding:9px 14px; border:1px solid var(--line); background:var(--surface); border-radius:8px; cursor:pointer; font-size:13.5px; font-weight:500;">Registrar jornada</button>
+      <button onClick="{{ cur.go }}" style="padding:9px 14px; border:0; background:var(--primary); color:var(--onPrimary); border-radius:8px; cursor:pointer; font-size:13.5px; font-weight:500;">Continuar ciclo {{ cur.n }}</button>
+    </div>
+  </header>
+  <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:12px;">
+    <div style="background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:18px; display:flex; flex-direction:column; gap:10px;">
+      <div style="font-size:12.5px; color:var(--muted);">Temas dominados</div>
+      <div style="display:flex; align-items:baseline; gap:6px;"><span style="font-size:28px; font-weight:600; letter-spacing:-0.02em;">{{ k.topicsDone }}</span><span style="font-size:13px; color:var(--muted);">de {{ k.topicsTotal }} · {{ k.topicsPct }}%</span></div>
+      <div style="height:6px; border-radius:6px; background:var(--surface2); overflow:hidden;"><div style="height:100%; width:{{ k.topicsBar }}; background:var(--green);"></div></div>
+    </div>
+    <div style="background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:18px; display:flex; flex-direction:column; gap:10px;">
+      <div style="font-size:12.5px; color:var(--muted);">Horas de estudio registradas</div>
+      <div style="display:flex; align-items:baseline; gap:6px;"><span style="font-size:28px; font-weight:600; letter-spacing:-0.02em;">{{ k.hoursReal }}</span><span style="font-size:13px; color:var(--muted);">de 400 h · planificadas a hoy: {{ k.hoursPlanned }} h</span></div>
+      <div style="height:6px; border-radius:6px; background:var(--surface2); overflow:hidden;"><div style="height:100%; width:{{ k.hoursBar }}; background:var(--blue);"></div></div>
+    </div>
+    <div style="background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:18px; display:flex; flex-direction:column; gap:10px;">
+      <div style="font-size:12.5px; color:var(--muted);">Módulos aprobados</div>
+      <div style="display:flex; align-items:baseline; gap:6px;"><span style="font-size:28px; font-weight:600; letter-spacing:-0.02em;">{{ k.modsApproved }}</span><span style="font-size:13px; color:var(--muted);">de 9 · ciclos aprobados: {{ k.cyclesApproved }}/20</span></div>
+      <div style="display:grid; grid-template-columns:repeat(9, 1fr); gap:3px;">
+        <sc-for list="{{ modRows }}" as="m" hint-placeholder-count="9"><div title="{{ m.name }}" style="height:6px; border-radius:3px; background:{{ m.segBg }};"></div></sc-for>
+      </div>
+    </div>
+    <div style="background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:18px; display:flex; flex-direction:column; gap:10px;">
+      <div style="font-size:12.5px; color:var(--muted);">Ciclo actual</div>
+      <div style="display:flex; align-items:baseline; gap:6px;"><span style="font-size:28px; font-weight:600; letter-spacing:-0.02em;">{{ cur.n }}</span><span style="font-size:13px; color:var(--muted);">de 20 · {{ cur.title }}</span></div>
+      <div style="font-size:12.5px; color:var(--muted);">Módulo {{ cur.modNum }} · {{ cur.modName }}</div>
+    </div>
+  </div>
+  <div style="display:flex; flex-wrap:wrap; gap:12px;">
+    <section style="flex:2 1 420px; min-width:0; background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:20px; display:flex; flex-direction:column; gap:14px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+        <h2 style="margin:0; font-size:15px; font-weight:600;">Próximo objetivo</h2>
+        <span style="font-size:12px; padding:3px 9px; border-radius:999px; background:{{ cur.stBg }}; color:{{ cur.stFg }}; font-weight:500;">{{ cur.status }}</span>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:6px;">
+        <div style="font-size:12.5px; color:var(--muted);">Ciclo {{ cur.n }} · {{ cur.title }} · {{ cur.done }}/{{ cur.total }} temas</div>
+        <div style="font-size:19px; font-weight:600; letter-spacing:-0.01em; text-wrap:pretty;">{{ cur.next }}</div>
+      </div>
+      <div style="height:6px; border-radius:6px; background:var(--surface2); overflow:hidden;"><div style="height:100%; width:{{ cur.bar }}; background:var(--green);"></div></div>
+      <div style="display:flex; flex-wrap:wrap; gap:8px;">
+        <button onClick="{{ cur.go }}" style="padding:8px 13px; border:0; background:var(--primary); color:var(--onPrimary); border-radius:8px; cursor:pointer; font-size:13px; font-weight:500;">Abrir checklist del ciclo</button>
+        <button onClick="{{ cur.goEval }}" style="padding:8px 13px; border:1px solid var(--line); background:var(--surface); border-radius:8px; cursor:pointer; font-size:13px; font-weight:500;">Evaluar ciclo</button>
+      </div>
+    </section>
+    <section style="flex:1 1 280px; min-width:0; background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:20px; display:flex; flex-direction:column; gap:12px;">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h2 style="margin:0; font-size:15px; font-weight:600;">Próximas jornadas</h2>
+        <button onClick="{{ goCal }}" style="border:0; background:none; color:var(--blueInk); cursor:pointer; font-size:13px; padding:0;">Calendario</button>
+      </div>
+      <div style="display:flex; flex-direction:column;">
+        <sc-for list="{{ upcoming }}" as="u" hint-placeholder-count="4">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; padding:9px 0; border-top:1px solid var(--line);">
+            <div style="display:flex; flex-direction:column;"><span style="font-size:13.5px; font-weight:500; text-transform:capitalize;">{{ u.label }}</span><span style="font-size:12px; color:var(--muted);">{{ u.rel }}</span></div>
+            <span style="font-family:'Geist Mono',monospace; font-size:12px; padding:3px 8px; border-radius:6px; background:var(--greenSoft); color:var(--green);">{{ u.tag }}</span>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+  </div>
+  <section style="background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:20px; display:flex; flex-direction:column; gap:6px;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+      <h2 style="margin:0; font-size:15px; font-weight:600;">Avance por módulo</h2>
+      <button onClick="{{ goRoad }}" style="border:0; background:none; color:var(--blueInk); cursor:pointer; font-size:13px; padding:0;">Ver roadmap</button>
+    </div>
+    <sc-for list="{{ modRows }}" as="m" hint-placeholder-count="9">
+      <button onClick="{{ m.go }}" style="display:grid; grid-template-columns:34px minmax(0,1fr) minmax(60px,180px) 112px; align-items:center; gap:12px; width:100%; text-align:left; border:0; border-top:1px solid var(--line); background:none; cursor:pointer; padding:11px 0;">
+        <span style="font-family:'Geist Mono',monospace; font-size:12.5px; color:var(--muted);">{{ m.num }}</span>
+        <span style="font-size:14px; font-weight:500; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">{{ m.short }}</span>
+        <span style="height:6px; border-radius:6px; background:var(--surface2); overflow:hidden; display:block;"><span style="display:block; height:100%; width:{{ m.bar }}; background:var(--green);"></span></span>
+        <span style="justify-self:end; font-size:12px; padding:3px 9px; border-radius:999px; background:{{ m.stBg }}; color:{{ m.stFg }}; font-weight:500;">{{ m.status }}</span>
+      </button>
+    </sc-for>
+  </section>
+  <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:12px;">
+    <button onClick="{{ goQs }}" style="text-align:left; background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:18px; cursor:pointer; display:flex; flex-direction:column; gap:8px;">
+      <span style="font-size:12.5px; color:var(--muted);">Banco de entrevistas</span>
+      <span style="font-size:20px; font-weight:600;">{{ k.qOk }} <span style="font-size:13px; color:var(--muted); font-weight:400;">de {{ k.qTotal }} preguntas dominadas</span></span>
+      <span style="font-size:12.5px; color:var(--muted);">{{ k.qReview }} marcadas para repasar</span>
+    </button>
+    <button onClick="{{ goPort }}" style="text-align:left; background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:18px; cursor:pointer; display:flex; flex-direction:column; gap:8px;">
+      <span style="font-size:12.5px; color:var(--muted);">Competencias laborales</span>
+      <span style="font-size:20px; font-weight:600;">{{ k.compDone }} <span style="font-size:13px; color:var(--muted); font-weight:400;">de {{ k.compTotal }}</span></span>
+      <span style="font-size:12.5px; color:var(--muted);">Portafolio: {{ k.portLine }}</span>
+    </button>
+    <div style="background:var(--surface2); border-radius:12px; padding:18px; display:flex; flex-direction:column; gap:8px; font-size:13px; line-height:1.55; color:var(--muted);">
+      <span style="font-weight:600; color:var(--ink);">Tres medidas independientes</span>
+      <span>Temas marcados, ciclos aprobados y horas registradas se miden por separado. Completar horas no equivale a dominar una competencia.</span>
+    </div>
+  </div>
+</div>
+</sc-if>
+<sc-if value="{{ vRoad }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex; flex-direction:column; gap:22px;">
+  <header style="display:flex; flex-direction:column; gap:6px;">
+    <h1 style="margin:0; font-size:26px; font-weight:600; letter-spacing:-0.02em;">Roadmap</h1>
+    <p style="margin:0; font-size:14.5px; color:var(--muted); max-width:680px; line-height:1.55;">Nueve módulos, veinte ciclos de 21 días. Cada ciclo suma 20 horas en cinco jornadas de cuatro horas. Selecciona un ciclo para abrir sus temas.</p>
+  </header>
+  <div style="display:flex; flex-wrap:wrap; gap:16px; font-size:12.5px; color:var(--muted);">
+    <span style="display:flex; align-items:center; gap:6px;"><span style="width:10px; height:10px; border-radius:50%; background:var(--green);"></span>Aprobado</span>
+    <span style="display:flex; align-items:center; gap:6px;"><span style="width:10px; height:10px; border-radius:50%; background:var(--blue);"></span>En curso</span>
+    <span style="display:flex; align-items:center; gap:6px;"><span style="width:10px; height:10px; border-radius:50%; background:var(--amber);"></span>Requiere refuerzo</span>
+    <span style="display:flex; align-items:center; gap:6px;"><span style="width:10px; height:10px; border-radius:50%; border:1.5px solid var(--muted);"></span>Pendiente</span>
+  </div>
+  <div style="position:relative; display:flex; flex-direction:column; gap:28px;">
+    <div style="position:absolute; left:19px; top:8px; bottom:8px; width:2px; background:var(--line);"></div>
+    <sc-for list="{{ phases }}" as="ph" hint-placeholder-count="5">
+      <div style="display:flex; flex-direction:column; gap:14px; position:relative;">
+        <div style="display:flex; align-items:center; gap:14px;">
+          <div style="width:40px; display:flex; justify-content:center;"><div style="width:12px; height:12px; border-radius:3px; background:var(--primary); transform:rotate(45deg);"></div></div>
+          <div style="display:flex; align-items:baseline; gap:10px;"><span style="font-family:'Geist Mono',monospace; font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:.06em;">{{ ph.num }}</span><span style="font-size:16px; font-weight:600;">{{ ph.name }}</span></div>
+        </div>
+        <sc-for list="{{ ph.mods }}" as="m" hint-placeholder-count="2">
+          <div style="display:flex; gap:14px; align-items:flex-start;">
+            <div style="width:40px; flex:none; display:flex; justify-content:center; padding-top:14px; position:relative; z-index:1;">
+              <div style="width:30px; height:30px; border-radius:50%; background:{{ m.nodeBg }}; color:{{ m.nodeFg }}; border:2px solid var(--line); display:flex; align-items:center; justify-content:center; font-size:12.5px; font-weight:600; font-family:'Geist Mono',monospace;">{{ m.nodeText }}</div>
+            </div>
+            <div style="flex:1; min-width:0; background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:18px; display:flex; flex-wrap:wrap; gap:18px;">
+              <button onClick="{{ m.go }}" style="flex:1 1 260px; min-width:0; text-align:left; background:none; border:0; padding:0; cursor:pointer; display:flex; flex-direction:column; gap:8px;">
+                <span style="display:flex; gap:8px; align-items:center; flex-wrap:wrap; font-size:12px; color:var(--muted);"><span style="font-family:'Geist Mono',monospace;">Módulo {{ m.num }}</span><span>·</span><span>{{ m.hours }} h</span><span>·</span><span>{{ m.cyclesLabel }}</span></span>
+                <span style="font-size:17px; font-weight:600; letter-spacing:-0.01em; line-height:1.3; text-wrap:pretty;">{{ m.name }}</span>
+                <span style="font-size:13px; color:var(--muted);">Entregable: {{ m.deliverable }}</span>
+                <span style="display:flex; align-items:center; gap:10px; margin-top:4px;">
+                  <span style="flex:1; height:6px; border-radius:6px; background:var(--surface2); overflow:hidden; display:block;"><span style="display:block; height:100%; width:{{ m.bar }}; background:var(--green);"></span></span>
+                  <span style="font-size:12px; font-family:'Geist Mono',monospace; color:var(--muted);">{{ m.pctLabel }}</span>
+                  <span style="font-size:12px; padding:2px 8px; border-radius:999px; background:{{ m.stBg }}; color:{{ m.stFg }}; font-weight:500;">{{ m.status }}</span>
+                </span>
+              </button>
+              <div style="flex:1 1 240px; min-width:0; display:flex; flex-direction:column; gap:6px;">
+                <sc-for list="{{ m.cycles }}" as="c" hint-placeholder-count="2">
+                  <button onClick="{{ c.go }}" title="{{ c.status }}" style="display:flex; align-items:center; gap:10px; width:100%; text-align:left; padding:9px 12px; border:1px solid var(--line); background:var(--surface2); border-radius:8px; cursor:pointer;">
+                    <span style="width:9px; height:9px; border-radius:50%; background:{{ c.dot }}; flex:none; border:1px solid var(--line);"></span>
+                    <span style="font-family:'Geist Mono',monospace; font-size:12px; color:var(--muted); width:28px; flex:none;">{{ c.label }}</span>
+                    <span style="flex:1; min-width:0; font-size:13.5px; font-weight:500; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">{{ c.title }}</span>
+                    <span style="font-family:'Geist Mono',monospace; font-size:12px; color:var(--muted);">{{ c.prog }}</span>
+                  </button>
+                </sc-for>
+              </div>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </sc-for>
+  </div>
+</div>
+</sc-if>
+
+<sc-if value="{{ vMod }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex; flex-direction:column; gap:20px;">
+  <div style="display:flex; gap:6px; overflow-x:auto; padding-bottom:4px;">
+    <sc-for list="{{ modTabs }}" as="t" hint-placeholder-count="9">
+      <button onClick="{{ t.go }}" title="{{ t.title }}" style="flex:none; padding:7px 12px; border:1px solid var(--line); border-radius:8px; cursor:pointer; background:{{ t.bg }}; color:{{ t.fg }}; font-family:'Geist Mono',monospace; font-size:13px;">M{{ t.label }}{{ t.mark }}</button>
+    </sc-for>
+  </div>
+  <header style="display:flex; flex-direction:column; gap:10px;">
+    <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; font-size:12.5px; color:var(--muted);">
+      <span style="font-family:'Geist Mono',monospace;">Módulo {{ mod.num }}</span><span>·</span><span>{{ mod.hours }} horas</span><span>·</span><span>{{ mod.cyclesLabel }}</span><span>·</span><span>Entregable: {{ mod.deliverable }}</span>
+    </div>
+    <h1 style="margin:0; font-size:26px; font-weight:600; letter-spacing:-0.02em; line-height:1.2; text-wrap:balance;">{{ mod.name }}</h1>
+    <sc-if value="{{ mod.hasNote }}" hint-placeholder-val="{{ false }}"><p style="margin:0; font-size:14.5px; line-height:1.55; color:var(--muted); max-width:760px;">{{ mod.note }}</p></sc-if>
+    <div style="display:flex; align-items:center; gap:10px; max-width:420px;">
+      <div style="flex:1; height:6px; border-radius:6px; background:var(--surface2); overflow:hidden;"><div style="height:100%; width:{{ mod.bar }}; background:var(--green);"></div></div>
+      <span style="font-size:12.5px; color:var(--muted);">{{ mod.done }}/{{ mod.total }} temas del módulo</span>
+    </div>
+  </header>
+  <div style="display:flex; gap:4px; padding:4px; background:var(--surface2); border-radius:10px; overflow-x:auto;">
+    <sc-for list="{{ cycTabs }}" as="t" hint-placeholder-count="3">
+      <button onClick="{{ t.go }}" style="flex:1 0 auto; text-align:left; padding:9px 14px; border-radius:8px; border:1px solid {{ t.border }}; background:{{ t.bg }}; color:{{ t.fg }}; cursor:pointer; display:flex; flex-direction:column; gap:2px; min-width:150px;">
+        <span style="font-size:13.5px; font-weight:600;">{{ t.label }} <span style="font-family:'Geist Mono',monospace; font-weight:400; font-size:12px; color:var(--muted);">{{ t.prog }}</span></span>
+        <span style="font-size:12px; white-space:nowrap;">{{ t.sub }}</span>
+      </button>
+    </sc-for>
+  </div>
+  <div style="display:flex; flex-wrap:wrap; gap:16px; align-items:flex-start;">
+    <section style="flex:2 1 460px; min-width:0; background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:22px; display:flex; flex-direction:column; gap:16px;">
+      <div style="display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; align-items:flex-start;">
+        <div style="display:flex; flex-direction:column; gap:4px;">
+          <div style="font-size:12.5px; color:var(--muted);">Ciclo {{ cyc.n }} · {{ cyc.hours }} h · {{ cyc.realHours }} h registradas</div>
+          <h2 style="margin:0; font-size:19px; font-weight:600;">{{ cyc.title }}</h2>
+        </div>
+        <span style="font-size:12px; padding:3px 9px; border-radius:999px; background:{{ cyc.stBg }}; color:{{ cyc.stFg }}; font-weight:500;">{{ cyc.status }}</span>
+      </div>
+      <div style="display:flex; align-items:center; gap:10px;">
+        <div style="flex:1; height:6px; border-radius:6px; background:var(--surface2); overflow:hidden;"><div style="height:100%; width:{{ cyc.bar }}; background:var(--green);"></div></div>
+        <span style="font-size:12.5px; color:var(--muted); font-family:'Geist Mono',monospace;">{{ cyc.done }}/{{ cyc.total }}</span>
+      </div>
+      <sc-if value="{{ cyc.hasPlan }}" hint-placeholder-val="{{ false }}"><p style="margin:0; font-size:14px; line-height:1.55; color:var(--muted);"><strong style="color:var(--ink); font-weight:600;">Plan del ciclo:</strong> {{ cyc.plan }}</p></sc-if>
+      <div style="display:flex; flex-direction:column;">
+        <div style="font-size:12px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); margin-bottom:6px;">Temas</div>
+        <sc-for list="{{ cyc.topics }}" as="t" hint-placeholder-count="7">
+          <div data-topic="{{ t.id }}" style="display:flex; flex-direction:column; gap:6px; padding:10px 0; border-top:1px solid var(--line);">
+          <label style="display:flex; gap:12px; align-items:flex-start; cursor:pointer;">
+            <input type="checkbox" checked="{{ t.done }}" onChange="{{ t.toggle }}" style="width:18px; height:18px; margin:1px 0 0; accent-color:var(--green); flex:none;">
+            <span style="font-size:14.5px; line-height:1.5; text-decoration:{{ t.deco }}; opacity:{{ t.op }};">{{ t.text }}</span>
+          </label>
+          <sc-if value="{{ t.hasLinks }}" hint-placeholder-val="{{ true }}">
+            <div class="topic-links" style="display:flex; flex-wrap:wrap; gap:6px; padding-left:30px;">
+              <span style="font-size:11.5px; color:var(--muted); align-self:center;">Estudiar:</span>
+              <sc-for list="{{ t.links }}" as="l" hint-placeholder-count="2">
+                <a href="{{ l.u }}" target="_blank" rel="noopener noreferrer" style="font-size:12px; padding:3px 9px; border-radius:999px; background:var(--blueSoft); color:var(--blueInk); text-decoration:none; line-height:1.4;">{{ l.n }} ↗</a>
+              </sc-for>
+            </div>
+          </sc-if>
+          </div>
+        </sc-for>
+      </div>
+      <sc-if value="{{ cyc.hasPractice }}" hint-placeholder-val="{{ false }}">
+        <div style="background:var(--blueSoft); border-radius:10px; padding:14px 16px; display:flex; flex-direction:column; gap:4px;">
+          <div style="font-size:12px; text-transform:uppercase; letter-spacing:.06em; color:var(--blueInk); font-weight:600;">Práctica</div>
+          <div style="font-size:14px; line-height:1.55; color:var(--ink);">{{ cyc.practice }}</div>
+        </div>
+      </sc-if>
+      <div style="display:flex; flex-wrap:wrap; gap:8px;">
+        <button onClick="{{ cyc.goLog }}" style="padding:8px 13px; border:1px solid var(--line); background:var(--surface); border-radius:8px; cursor:pointer; font-size:13px; font-weight:500;">Registrar jornada</button>
+        <button onClick="{{ cyc.goEval }}" style="padding:8px 13px; border:0; background:var(--primary); color:var(--onPrimary); border-radius:8px; cursor:pointer; font-size:13px; font-weight:500;">Evaluar ciclo {{ cyc.n }} · nota {{ cyc.grade }}</button>
+      </div>
+    </section>
+    <aside style="flex:1 1 280px; min-width:0; background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:20px; display:flex; flex-direction:column; gap:14px;">
+      <h2 style="margin:0; font-size:15px; font-weight:600;">Notas y evidencias · ciclo {{ cyc.n }}</h2>
+      <label style="display:flex; flex-direction:column; gap:6px; font-size:12.5px; color:var(--muted);">Notas de estudio
+        <textarea value="{{ note.notes }}" onChange="{{ note.setNotes }}" rows="5" placeholder="Qué aprendí, conceptos clave, ejemplos propios…" style="padding:9px 10px; border:1px solid var(--line); border-radius:8px; background:var(--bg); font-size:14px; line-height:1.5; resize:vertical;"></textarea>
+      </label>
+      <label style="display:flex; flex-direction:column; gap:6px; font-size:12.5px; color:var(--muted);">Dudas y siguiente paso
+        <textarea value="{{ note.doubts }}" onChange="{{ note.setDoubts }}" rows="3" placeholder="Qué quedó pendiente" style="padding:9px 10px; border:1px solid var(--line); border-radius:8px; background:var(--bg); font-size:14px; line-height:1.5; resize:vertical;"></textarea>
+      </label>
+      <label style="display:flex; flex-direction:column; gap:6px; font-size:12.5px; color:var(--muted);">Repositorio
+        <input value="{{ note.repo }}" onChange="{{ note.setRepo }}" placeholder="https://github.com/usuario/proyecto" style="padding:9px 10px; border:1px solid var(--line); border-radius:8px; background:var(--bg); font-size:14px;">
+      </label>
+      <sc-if value="{{ note.hasRepo }}" hint-placeholder-val="{{ false }}"><a href="{{ note.repo }}" target="_blank" rel="noopener" style="font-size:13px;">Abrir repositorio ↗</a></sc-if>
+      <label style="display:flex; flex-direction:column; gap:6px; font-size:12.5px; color:var(--muted);">Evidencias (enlaces, commits, capturas)
+        <textarea value="{{ note.evidence }}" onChange="{{ note.setEvidence }}" rows="3" placeholder="Un enlace o descripción por línea" style="padding:9px 10px; border:1px solid var(--line); border-radius:8px; background:var(--bg); font-size:14px; line-height:1.5; resize:vertical;"></textarea>
+      </label>
+      <div style="font-size:12px; color:var(--muted);">Se guarda automáticamente.</div>
+    </aside>
+  </div>
+  <sc-if value="{{ hasSessions }}" hint-placeholder-val="{{ false }}">
+    <section style="background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:20px; display:flex; flex-direction:column; gap:12px;">
+      <h2 style="margin:0; font-size:15px; font-weight:600;">Primer ciclo: cinco jornadas</h2>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(190px, 1fr)); gap:10px;">
+        <sc-for list="{{ sessions }}" as="r" hint-placeholder-count="5">
+          <div style="border:1px solid var(--line); border-radius:10px; padding:14px; display:flex; flex-direction:column; gap:6px; background:var(--bg);">
+            <div style="font-size:12px; color:var(--muted); font-family:'Geist Mono',monospace;">Jornada {{ r.a }}</div>
+            <div style="font-size:14px; font-weight:500; line-height:1.45;">{{ r.b }}</div>
+            <div style="font-size:12.5px; color:var(--green);">Entregable: {{ r.c }}</div>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+  </sc-if>
+  <sc-if value="{{ hasSources }}" hint-placeholder-val="{{ false }}">
+    <section style="display:flex; flex-direction:column; gap:12px;">
+      <h2 style="margin:0; font-size:15px; font-weight:600;">{{ sourcesTitle }}</h2>
+      <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(260px, 1fr)); gap:10px;">
+        <sc-for list="{{ sources }}" as="r" hint-placeholder-count="5">
+          <a href="{{ r.u }}" target="_blank" rel="noopener" style="background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:14px 16px; display:flex; flex-direction:column; gap:6px; color:var(--ink); text-decoration:none;">
+            <span style="font-size:14px; font-weight:600; line-height:1.35;">{{ r.n }} <span style="color:var(--blueInk);">↗</span></span>
+            <span style="font-size:12px; color:var(--muted);">{{ r.p }} · {{ r.host }}</span>
+            <sc-if value="{{ r.hasUse }}" hint-placeholder-val="{{ true }}"><span style="font-size:13px; line-height:1.45;">{{ r.use }}</span></sc-if>
+          </a>
+        </sc-for>
+      </div>
+      <sc-if value="{{ hasSourcesNote }}" hint-placeholder-val="{{ false }}"><p style="margin:0; font-size:13.5px; color:var(--muted); line-height:1.55;">{{ sourcesNote }}</p></sc-if>
+    </section>
+  </sc-if>
+  <sc-if value="{{ hasProject }}" hint-placeholder-val="{{ false }}">
+    <section style="background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:22px; display:flex; flex-direction:column; gap:12px;">
+      <h2 style="margin:0; font-size:16px; font-weight:600;">{{ project.title }}</h2>
+      <sc-if value="{{ project.hasDesc }}" hint-placeholder-val="{{ true }}"><p style="margin:0; font-size:14.5px; line-height:1.6; max-width:780px;">{{ project.desc }}</p></sc-if>
+      <sc-if value="{{ project.hasItems }}" hint-placeholder-val="{{ false }}">
+        <ul style="margin:0; padding-left:20px; display:flex; flex-direction:column; gap:6px; font-size:14.5px; line-height:1.5;">
+          <sc-for list="{{ project.items }}" as="it" hint-placeholder-count="5"><li>{{ it }}</li></sc-for>
+        </ul>
+      </sc-if>
+      <sc-if value="{{ project.hasLinks }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex; flex-wrap:wrap; gap:8px;"><sc-for list="{{ project.links }}" as="l" hint-placeholder-count="2"><a href="{{ l.u }}" target="_blank" rel="noopener" style="font-size:13px; padding:5px 10px; border:1px solid var(--line); border-radius:999px;">{{ l.n }} ↗</a></sc-for></div>
+      </sc-if>
+      <sc-if value="{{ project.hasPractice }}" hint-placeholder-val="{{ false }}"><p style="margin:0; font-size:14px; line-height:1.55;"><strong style="font-weight:600;">Práctica:</strong> {{ project.practice }}</p></sc-if>
+      <sc-if value="{{ project.hasVisual }}" hint-placeholder-val="{{ false }}"><div style="font-size:13.5px; line-height:1.55; color:var(--muted); border-top:1px solid var(--line); padding-top:12px;"><strong style="color:var(--ink); font-weight:600;">Referencia visual:</strong> {{ project.visual }}</div></sc-if>
+    </section>
+  </sc-if>
+  <sc-if value="{{ hasEr }}" hint-placeholder-val="{{ false }}">
+    <section style="background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:22px; display:flex; flex-direction:column; gap:14px;">
+      <h2 style="margin:0; font-size:15px; font-weight:600;">Modelo entidad-relación propuesto</h2>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(190px, 1fr)); gap:12px;">
+        <sc-for list="{{ er.entities }}" as="e" hint-placeholder-count="4">
+          <div style="border:1px solid var(--line); border-radius:10px; overflow:hidden; background:var(--bg);">
+            <div style="padding:9px 12px; background:var(--primary); color:var(--onPrimary); font-family:'Geist Mono',monospace; font-size:12.5px; font-weight:500;">{{ e.name }}</div>
+            <sc-for list="{{ e.fields }}" as="f" hint-placeholder-count="4">
+              <div style="display:flex; justify-content:space-between; gap:8px; padding:7px 12px; border-top:1px solid var(--line); font-family:'Geist Mono',monospace; font-size:12.5px;">
+                <span>{{ f.n }}</span>
+                <span style="display:flex; gap:6px; color:var(--muted);"><span>{{ f.t }}</span><sc-if value="{{ f.hasK }}" hint-placeholder-val="{{ false }}"><span style="color:var(--blueInk); font-weight:500;">{{ f.k }}</span></sc-if></span>
+              </div>
+            </sc-for>
+          </div>
+        </sc-for>
+      </div>
+      <div style="display:flex; flex-wrap:wrap; gap:8px;">
+        <sc-for list="{{ er.relations }}" as="r" hint-placeholder-count="3">
+          <div style="display:flex; align-items:center; gap:8px; padding:7px 12px; border:1px solid var(--line); border-radius:8px; font-family:'Geist Mono',monospace; font-size:12px;">
+            <span>{{ r.a }}</span><span style="color:var(--blueInk);">— {{ r.card }} →</span><span>{{ r.b }}</span><span style="color:var(--muted); font-family:'Geist',sans-serif;">({{ r.verb }})</span>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+  </sc-if>
+  <sc-if value="{{ hasArch }}" hint-placeholder-val="{{ false }}">
+    <section style="background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:22px; display:flex; flex-direction:column; gap:14px;">
+      <h2 style="margin:0; font-size:15px; font-weight:600;">Arquitectura de referencia</h2>
+      <div style="display:flex; flex-direction:column; align-items:center; max-width:420px; width:100%; margin:0 auto;">
+        <sc-for list="{{ arch.layers }}" as="l" hint-placeholder-count="5">
+          <sc-if value="{{ l.hasLink }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex; align-items:center; gap:8px; height:30px; color:var(--muted); font-size:12px;"><span style="font-size:15px;">↕</span><span style="font-family:'Geist Mono',monospace;">{{ l.link }}</span></div>
+          </sc-if>
+          <div style="width:100%; padding:12px 16px; border:1px solid var(--line); border-radius:10px; background:var(--bg); display:flex; justify-content:space-between; gap:10px;">
+            <span style="font-weight:600; font-size:14px;">{{ l.n }}</span><span style="font-size:13px; color:var(--muted);">{{ l.d }}</span>
+          </div>
+        </sc-for>
+      </div>
+      <p style="margin:0; font-size:13.5px; color:var(--muted); line-height:1.55;">{{ arch.note }}</p>
+    </section>
+  </sc-if>
+  <sc-if value="{{ hasReq }}" hint-placeholder-val="{{ false }}">
+    <section style="background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:22px; display:flex; flex-direction:column; gap:12px;">
+      <h2 style="margin:0; font-size:15px; font-weight:600;">Requerimientos funcionales</h2>
+      <div style="display:flex; flex-direction:column;">
+        <sc-for list="{{ reqs }}" as="r" hint-placeholder-count="9">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:6px 14px; padding:10px 0; border-top:1px solid var(--line); align-items:center;">
+            <div style="display:flex; gap:10px; flex-wrap:wrap; min-width:0;"><span style="font-weight:600; font-size:14px; min-width:150px;">{{ r.a }}</span><span style="font-size:14px; color:var(--muted);">{{ r.b }}</span></div>
+            <span style="font-size:12px; padding:3px 9px; border-radius:999px; background:{{ r.bg }}; color:{{ r.fg }}; font-weight:500;">{{ r.c }}</span>
+          </div>
+        </sc-for>
+      </div>
+      <sc-if value="{{ hasModVisual }}" hint-placeholder-val="{{ false }}"><div style="font-size:13.5px; line-height:1.55; color:var(--muted);"><strong style="color:var(--ink); font-weight:600;">Referencia visual:</strong> {{ modVisual }}</div></sc-if>
+    </section>
+  </sc-if>
+  <sc-if value="{{ hasTech }}" hint-placeholder-val="{{ false }}">
+    <section style="background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:22px; display:flex; flex-direction:column; gap:8px;">
+      <div style="display:flex; justify-content:space-between; align-items:center;"><h2 style="margin:0; font-size:15px; font-weight:600;">Requerimientos técnicos</h2><span style="font-size:12.5px; color:var(--muted); font-family:'Geist Mono',monospace;">{{ techDone }}/{{ techTotal }}</span></div>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); column-gap:24px;">
+        <sc-for list="{{ techItems }}" as="t" hint-placeholder-count="11">
+          <label style="display:flex; gap:10px; align-items:flex-start; padding:9px 0; border-top:1px solid var(--line); cursor:pointer;">
+            <input type="checkbox" checked="{{ t.done }}" onChange="{{ t.toggle }}" style="width:18px; height:18px; margin:1px 0 0; accent-color:var(--green); flex:none;">
+            <span style="font-size:14px; line-height:1.5;">{{ t.text }}</span>
+          </label>
+        </sc-for>
+      </div>
+      <sc-if value="{{ hasPlanNote }}" hint-placeholder-val="{{ false }}"><p style="margin:8px 0 0; font-size:13.5px; color:var(--muted); line-height:1.55;">{{ planNote }}</p></sc-if>
+    </section>
+  </sc-if>
+  <sc-if value="{{ hasMock }}" hint-placeholder-val="{{ false }}">
+    <section style="background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:22px; display:flex; flex-direction:column; gap:12px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;"><h2 style="margin:0; font-size:15px; font-weight:600;">Entrevista técnica simulada (90 minutos)</h2><button onClick="{{ goQs }}" style="border:0; background:none; color:var(--blueInk); cursor:pointer; font-size:13px; padding:0;">Banco de 52 preguntas</button></div>
+      <div style="display:flex; height:10px; border-radius:6px; overflow:hidden; gap:2px;">
+        <sc-for list="{{ mock }}" as="r" hint-placeholder-count="6"><div title="{{ r.a }}" style="width:{{ r.w }}; background:var(--blue); opacity:.85;"></div></sc-for>
+      </div>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:8px;">
+        <sc-for list="{{ mock }}" as="r" hint-placeholder-count="6"><div style="display:flex; gap:10px; font-size:13.5px; padding:8px 0; border-top:1px solid var(--line);"><span style="font-family:'Geist Mono',monospace; color:var(--muted); width:52px; flex:none;">{{ r.t }}</span><span>{{ r.a }}</span></div></sc-for>
+      </div>
+    </section>
+  </sc-if>
+  <section style="background:var(--greenSoft); border-radius:12px; padding:20px 22px; display:flex; flex-direction:column; gap:6px;">
+    <div style="font-size:12px; text-transform:uppercase; letter-spacing:.06em; color:var(--green); font-weight:600;">Criterio de aprobación del módulo</div>
+    <p style="margin:0; font-size:14.5px; line-height:1.6; color:var(--ink); max-width:820px;">{{ mod.criteria }}</p>
+  </section>
+</div>
+</sc-if>
+<sc-if value="{{ vCal }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex; flex-direction:column; gap:20px;">
+  <header style="display:flex; flex-direction:column; gap:6px;">
+    <h1 style="margin:0; font-size:26px; font-weight:600; letter-spacing:-0.02em;">Calendario de estudio</h1>
+    <p style="margin:0; font-size:14.5px; color:var(--muted); max-width:720px; line-height:1.55;">Rotación de 21 días: 7 días diurnos, 3 libres, 7 nocturnos y 4 libres. El primer día libre de cada bloque es de recuperación; no se programa estudio en días laborales. Haz clic en una jornada para aplazarla: las siguientes se recorren sin acumular horas.</p>
+  </header>
+  <section style="background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:20px; display:flex; flex-wrap:wrap; gap:16px; align-items:flex-end;">
+    <label style="display:flex; flex-direction:column; gap:6px; font-size:12.5px; color:var(--muted); flex:1 1 180px;">Fecha de inicio
+      <input type="date" value="{{ startDate }}" onChange="{{ setStart }}" style="padding:9px 10px; border:1px solid var(--line); border-radius:8px; background:var(--bg); font-size:14px;">
+    </label>
+    <label style="display:flex; flex-direction:column; gap:6px; font-size:12.5px; color:var(--muted); flex:2 1 260px;">Ese día corresponde en la rotación a
+      <select value="{{ startPos }}" onChange="{{ setPos }}" style="padding:9px 10px; border:1px solid var(--line); border-radius:8px; background:var(--bg); font-size:14px;">
+        <sc-for list="{{ posOptions }}" as="o" hint-placeholder-count="21"><option value="{{ o.v }}">{{ o.l }}</option></sc-for>
+      </select>
+    </label>
+    <div style="display:flex; flex-direction:column; gap:3px; flex:1 1 200px; font-size:13px;">
+      <span style="color:var(--muted);">Primera jornada: <strong style="color:var(--ink); font-weight:600;">{{ firstLabel }}</strong></span>
+      <span style="color:var(--muted);">Jornada 100 (fin estimado): <strong style="color:var(--ink); font-weight:600;">{{ endLabel }}</strong></span>
+    </div>
+  </section>
+  <div style="display:flex; flex-direction:column; gap:8px;">
+    <div style="font-size:12.5px; color:var(--muted);">Patrón de un ciclo (días 1–21)</div>
+    <div style="display:grid; grid-template-columns:repeat(21, minmax(0,1fr)); gap:3px;">
+      <sc-for list="{{ strip }}" as="d" hint-placeholder-count="21">
+        <div style="background:{{ d.bg }}; color:{{ d.fg }}; border-radius:5px; padding:6px 0; display:flex; flex-direction:column; align-items:center; gap:1px; font-family:'Geist Mono',monospace;"><span style="font-size:10.5px; opacity:.75;">{{ d.n }}</span><span style="font-size:11.5px; font-weight:600;">{{ d.t }}</span></div>
+      </sc-for>
+    </div>
+    <div style="display:flex; flex-wrap:wrap; gap:14px; font-size:12.5px; color:var(--muted);">
+      <span style="display:flex; align-items:center; gap:6px;"><span style="width:12px; height:12px; border-radius:3px; background:var(--daySoft);"></span>D · Turno diurno</span>
+      <span style="display:flex; align-items:center; gap:6px;"><span style="width:12px; height:12px; border-radius:3px; background:var(--nightSoft);"></span>N · Turno nocturno</span>
+      <span style="display:flex; align-items:center; gap:6px;"><span style="width:12px; height:12px; border-radius:3px; background:var(--surface2); border:1px solid var(--line);"></span>R · Recuperación</span>
+      <span style="display:flex; align-items:center; gap:6px;"><span style="width:12px; height:12px; border-radius:3px; background:var(--greenSoft);"></span>E · Estudio (4 h)</span>
+      <span style="display:flex; align-items:center; gap:6px;"><span style="width:12px; height:12px; border-radius:3px; background:var(--amberSoft);"></span>Aplazada</span>
+    </div>
+  </div>
+  <div style="display:flex; flex-wrap:wrap; gap:16px; align-items:flex-start;">
+    <section style="flex:3 1 520px; min-width:0; background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:18px; display:flex; flex-direction:column; gap:12px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+        <h2 style="margin:0; font-size:17px; font-weight:600; text-transform:capitalize;">{{ calTitle }}</h2>
+        <div style="display:flex; gap:6px;">
+          <button onClick="{{ prevMonth }}" aria-label="Mes anterior" style="min-width:40px; height:36px; border:1px solid var(--line); background:var(--surface); border-radius:8px; cursor:pointer;">‹</button>
+          <button onClick="{{ thisMonth }}" style="height:36px; padding:0 12px; border:1px solid var(--line); background:var(--surface); border-radius:8px; cursor:pointer; font-size:13px;">Hoy</button>
+          <button onClick="{{ nextMonth }}" aria-label="Mes siguiente" style="min-width:40px; height:36px; border:1px solid var(--line); background:var(--surface); border-radius:8px; cursor:pointer;">›</button>
+        </div>
+      </div>
+      <div style="display:grid; grid-template-columns:repeat(7, minmax(0,1fr)); gap:4px;">
+        <sc-for list="{{ weekdays }}" as="w" hint-placeholder-count="7"><div style="font-size:12px; color:var(--muted); text-align:center; padding:4px 0;">{{ w }}</div></sc-for>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:4px;">
+        <sc-for list="{{ weeks }}" as="wk" hint-placeholder-count="5">
+          <div style="display:grid; grid-template-columns:repeat(7, minmax(0,1fr)); gap:4px;">
+            <sc-for list="{{ wk.days }}" as="d" hint-placeholder-count="7">
+              <button onClick="{{ d.click }}" title="{{ d.title }}" style="height:{{ cellH }}; background:{{ d.bg }}; border:{{ d.border }}; border-radius:8px; opacity:{{ d.op }}; cursor:{{ d.cursor }}; padding:6px; display:flex; flex-direction:column; justify-content:space-between; align-items:flex-start; text-align:left; min-width:0;">
+                <span style="font-size:13px; font-weight:{{ d.weight }};">{{ d.num }}</span>
+                <span style="font-size:11px; color:{{ d.fg }}; font-weight:500; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%;">{{ d.tag }}</span>
+              </button>
+            </sc-for>
+          </div>
+        </sc-for>
+      </div>
+      <div style="display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; font-size:12.5px; color:var(--muted);">
+        <span>Jornadas aplazadas: {{ skippedCount }}</span>
+        <button onClick="{{ clearSkips }}" style="border:0; background:none; color:var(--blueInk); cursor:pointer; font-size:12.5px; padding:0;">Restablecer aplazamientos</button>
+      </div>
+    </section>
+    <section style="flex:1 1 260px; min-width:0; background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:18px; display:flex; flex-direction:column; gap:10px;">
+      <h2 style="margin:0; font-size:15px; font-weight:600;">Próximas 10 jornadas</h2>
+      <sc-for list="{{ future }}" as="f" hint-placeholder-count="6">
+        <div style="display:flex; flex-direction:column; gap:2px; padding:8px 0; border-top:1px solid var(--line);">
+          <span style="font-size:13.5px; font-weight:500; text-transform:capitalize;">{{ f.label }}</span>
+          <span style="font-size:12px; color:var(--green); font-family:'Geist Mono',monospace;">{{ f.tag }} · 9:00–13:00</span>
+        </div>
+      </sc-for>
+    </section>
+  </div>
+  <p style="margin:0; font-size:13.5px; color:var(--muted); line-height:1.6; max-width:820px;">{{ restNote }} {{ pattern }}</p>
+</div>
+</sc-if>
+
+<sc-if value="{{ vLog }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex; flex-direction:column; gap:20px;">
+  <header style="display:flex; flex-direction:column; gap:6px;">
+    <h1 style="margin:0; font-size:26px; font-weight:600; letter-spacing:-0.02em;">Bitácora de horas</h1>
+    <p style="margin:0; font-size:14.5px; color:var(--muted); max-width:720px; line-height:1.55;">Registra cada jornada: qué estudiaste, horas reales, evidencia o commit, dudas y siguiente paso. Al empezar la próxima jornada, revisa estas notas y tu último commit.</p>
+  </header>
+  <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(170px, 1fr)); gap:12px;">
+    <div style="background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:16px; display:flex; flex-direction:column; gap:4px;"><span style="font-size:12.5px; color:var(--muted);">Horas reales</span><span style="font-size:24px; font-weight:600;">{{ hoursReal }} h</span></div>
+    <div style="background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:16px; display:flex; flex-direction:column; gap:4px;"><span style="font-size:12.5px; color:var(--muted);">Planificadas a hoy</span><span style="font-size:24px; font-weight:600;">{{ hoursPlanned }} h</span></div>
+    <div style="background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:16px; display:flex; flex-direction:column; gap:4px;"><span style="font-size:12.5px; color:var(--muted);">Restantes de 400</span><span style="font-size:24px; font-weight:600;">{{ hoursLeft }} h</span></div>
+    <div style="background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:16px; display:flex; flex-direction:column; gap:4px;"><span style="font-size:12.5px; color:var(--muted);">Promedio por jornada</span><span style="font-size:24px; font-weight:600;">{{ avg }} h</span></div>
+  </div>
+  <section style="background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:20px; display:flex; flex-direction:column; gap:12px;">
+    <div style="display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap;"><h2 style="margin:0; font-size:15px; font-weight:600;">Horas por ciclo</h2><span style="font-size:12.5px; color:var(--muted);">Línea punteada: 20 h planificadas</span></div>
+    <div style="display:grid; grid-template-columns:repeat(20, minmax(0,1fr)); gap:4px; height:140px; align-items:end; position:relative;">
+      <sc-for list="{{ bars }}" as="b" hint-placeholder-count="20">
+        <div title="{{ b.title }}" style="position:relative; height:100%; display:flex; align-items:flex-end;">
+          <div style="position:absolute; left:0; right:0; bottom:{{ b.plan }}; border-top:1.5px dashed var(--muted); opacity:.5;"></div>
+          <div style="width:100%; height:{{ b.height }}; min-height:2px; background:{{ b.color }}; border-radius:4px 4px 0 0;"></div>
+        </div>
+      </sc-for>
+    </div>
+    <div style="display:grid; grid-template-columns:repeat(20, minmax(0,1fr)); gap:4px;">
+      <sc-for list="{{ bars }}" as="b" hint-placeholder-count="20"><div style="text-align:center; font-size:10.5px; color:var(--muted); font-family:'Geist Mono',monospace;">{{ b.n }}</div></sc-for>
+    </div>
+  </section>
+  <section style="background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:20px; display:flex; flex-direction:column; gap:14px;">
+    <h2 style="margin:0; font-size:15px; font-weight:600;">Registrar jornada</h2>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(170px, 1fr)); gap:12px;">
+      <label style="display:flex; flex-direction:column; gap:6px; font-size:12.5px; color:var(--muted);">Fecha<input type="date" value="{{ draft.date }}" onChange="{{ setDate }}" style="padding:9px 10px; border:1px solid var(--line); border-radius:8px; background:var(--bg); font-size:14px;"></label>
+      <label style="display:flex; flex-direction:column; gap:6px; font-size:12.5px; color:var(--muted);">Ciclo<select value="{{ draft.cycle }}" onChange="{{ setCycle }}" style="padding:9px 10px; border:1px solid var(--line); border-radius:8px; background:var(--bg); font-size:14px;"><sc-for list="{{ cycleOpts }}" as="o" hint-placeholder-count="20"><option value="{{ o.v }}">{{ o.l }}</option></sc-for></select></label>
+      <label style="display:flex; flex-direction:column; gap:6px; font-size:12.5px; color:var(--muted);">Jornada<select value="{{ draft.j }}" onChange="{{ setJ }}" style="padding:9px 10px; border:1px solid var(--line); border-radius:8px; background:var(--bg); font-size:14px;"><sc-for list="{{ jOpts }}" as="o" hint-placeholder-count="5"><option value="{{ o.v }}">{{ o.l }}</option></sc-for></select></label>
+      <label style="display:flex; flex-direction:column; gap:6px; font-size:12.5px; color:var(--muted);">Horas reales<input type="number" min="0" max="12" step="0.5" value="{{ draft.hours }}" onChange="{{ setHours }}" style="padding:9px 10px; border:1px solid var(--line); border-radius:8px; background:var(--bg); font-size:14px;"></label>
+    </div>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:12px;">
+      <label style="display:flex; flex-direction:column; gap:6px; font-size:12.5px; color:var(--muted);">Temas<input value="{{ draft.topics }}" onChange="{{ setTopics }}" placeholder="Closures, event loop…" style="padding:9px 10px; border:1px solid var(--line); border-radius:8px; background:var(--bg); font-size:14px;"></label>
+      <label style="display:flex; flex-direction:column; gap:6px; font-size:12.5px; color:var(--muted);">Evidencia o commit<input value="{{ draft.evidence }}" onChange="{{ setEvidence }}" placeholder="https://github.com/… o hash" style="padding:9px 10px; border:1px solid var(--line); border-radius:8px; background:var(--bg); font-size:14px;"></label>
+      <label style="display:flex; flex-direction:column; gap:6px; font-size:12.5px; color:var(--muted);">Dudas y siguiente paso<input value="{{ draft.doubts }}" onChange="{{ setDoubts }}" placeholder="Repasar microtareas…" style="padding:9px 10px; border:1px solid var(--line); border-radius:8px; background:var(--bg); font-size:14px;"></label>
+    </div>
+    <div><button onClick="{{ addLog }}" style="padding:9px 16px; border:0; background:var(--primary); color:var(--onPrimary); border-radius:8px; cursor:pointer; font-size:13.5px; font-weight:500;">Guardar jornada</button></div>
+  </section>
+  <section style="background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:20px; display:flex; flex-direction:column; gap:4px;">
+    <h2 style="margin:0 0 8px; font-size:15px; font-weight:600;">Registro ({{ logCount }})</h2>
+    <sc-if value="{{ noLogs }}" hint-placeholder-val="{{ true }}"><div style="font-size:14px; color:var(--muted); padding:16px 0;">Aún no hay jornadas registradas.</div></sc-if>
+    <sc-for list="{{ logs }}" as="l" hint-placeholder-count="0">
+      <div style="display:flex; flex-wrap:wrap; gap:6px 16px; padding:12px 0; border-top:1px solid var(--line); align-items:flex-start;">
+        <div style="width:120px; flex:none; display:flex; flex-direction:column; gap:2px;"><span style="font-size:13.5px; font-weight:500;">{{ l.date }}</span><span style="font-size:12px; font-family:'Geist Mono',monospace; color:var(--muted);">{{ l.cj }}</span></div>
+        <div style="flex:1 1 220px; min-width:0; display:flex; flex-direction:column; gap:3px;">
+          <span style="font-size:14px;">{{ l.topics }}</span>
+          <sc-if value="{{ l.isLink }}" hint-placeholder-val="{{ false }}"><a href="{{ l.evidence }}" target="_blank" rel="noopener" style="font-size:12.5px; word-break:break-all;">{{ l.evidence }}</a></sc-if>
+          <span style="font-size:12.5px; color:var(--muted);">{{ l.doubts }}</span>
+        </div>
+        <span style="font-family:'Geist Mono',monospace; font-size:13px; font-weight:500;">{{ l.hours }} h</span>
+        <button onClick="{{ l.del }}" aria-label="Eliminar registro" style="border:1px solid var(--line); background:none; border-radius:6px; padding:3px 8px; cursor:pointer; font-size:12px; color:var(--muted);">Eliminar</button>
+      </div>
+    </sc-for>
+  </section>
+</div>
+</sc-if>
+
+<sc-if value="{{ vEval }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex; flex-direction:column; gap:20px;">
+  <header style="display:flex; flex-direction:column; gap:6px;">
+    <h1 style="margin:0; font-size:26px; font-weight:600; letter-spacing:-0.02em;">Evaluación por ciclo</h1>
+    <p style="margin:0; font-size:14.5px; color:var(--muted); max-width:760px; line-height:1.55;">{{ evalIntro }}</p>
+  </header>
+  <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(46px, 1fr)); gap:6px;">
+    <sc-for list="{{ evalCycles }}" as="c" hint-placeholder-count="20">
+      <button onClick="{{ c.go }}" title="{{ c.title }}" style="height:50px; border:1px solid var(--line); border-radius:8px; background:{{ c.bg }}; color:{{ c.fg }}; cursor:pointer; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px;">
+        <span style="font-size:14px; font-weight:600;">{{ c.label }}</span><span style="font-size:10.5px; font-family:'Geist Mono',monospace;">{{ c.grade }}</span>
+      </button>
+    </sc-for>
+  </div>
+  <div style="display:flex; flex-wrap:wrap; gap:16px; align-items:flex-start;">
+    <section style="flex:2 1 460px; min-width:0; background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:22px; display:flex; flex-direction:column; gap:16px;">
+      <div style="display:flex; flex-direction:column; gap:4px;"><span style="font-size:12.5px; color:var(--muted);">{{ ev.modName }} · temas {{ ev.topics }} · {{ ev.real }} h registradas de 20</span><h2 style="margin:0; font-size:19px; font-weight:600;">Ciclo {{ ev.n }} · {{ ev.title }}</h2></div>
+      <div style="display:flex; flex-direction:column;">
+        <sc-for list="{{ ev.rows }}" as="r" hint-placeholder-count="5">
+          <div style="display:grid; grid-template-columns:minmax(0,1fr) 84px; gap:8px 14px; padding:12px 0; border-top:1px solid var(--line); align-items:center;">
+            <div style="display:flex; flex-direction:column; gap:7px; min-width:0;">
+              <span style="font-size:14px; font-weight:500;">{{ r.n }} <span style="font-family:'Geist Mono',monospace; font-size:12px; color:var(--muted); font-weight:400;">· peso {{ r.w }} · aporta {{ r.contrib }}</span></span>
+              <div style="height:6px; border-radius:6px; background:var(--surface2); overflow:hidden;"><div style="height:100%; width:{{ r.bar }}; background:{{ r.barBg }};"></div></div>
+            </div>
+            <input type="number" min="0" max="100" value="{{ r.val }}" onChange="{{ r.set }}" placeholder="0–100" aria-label="{{ r.n }}" style="padding:9px 10px; border:1px solid var(--line); border-radius:8px; background:var(--bg); font-size:15px; font-family:'Geist Mono',monospace; text-align:right; width:100%;">
+          </div>
+        </sc-for>
+      </div>
+      <div style="font-size:12.5px; color:var(--muted); font-family:'Geist Mono',monospace; line-height:1.5;">{{ formula }}</div>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:12px;">
+        <label style="display:flex; flex-direction:column; gap:6px; font-size:12.5px; color:var(--muted);">Fecha de revisión<input type="date" value="{{ ev.dateVal }}" onChange="{{ ev.setDate }}" style="padding:9px 10px; border:1px solid var(--line); border-radius:8px; background:var(--bg); font-size:14px;"></label>
+        <sc-for list="{{ ev.fields }}" as="f" hint-placeholder-count="3">
+          <label style="display:flex; flex-direction:column; gap:6px; font-size:12.5px; color:var(--muted);">{{ f.label }}<input value="{{ f.val }}" onChange="{{ f.set }}" placeholder="{{ f.ph }}" style="padding:9px 10px; border:1px solid var(--line); border-radius:8px; background:var(--bg); font-size:14px;"></label>
+        </sc-for>
+      </div>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:12px;">
+        <sc-for list="{{ ev.long }}" as="f" hint-placeholder-count="4">
+          <label style="display:flex; flex-direction:column; gap:6px; font-size:12.5px; color:var(--muted);">{{ f.label }}<textarea value="{{ f.val }}" onChange="{{ f.set }}" rows="3" style="padding:9px 10px; border:1px solid var(--line); border-radius:8px; background:var(--bg); font-size:14px; line-height:1.5; resize:vertical;"></textarea></label>
+        </sc-for>
+      </div>
+      <div><button onClick="{{ ev.clear }}" style="border:1px solid var(--line); background:none; border-radius:8px; padding:7px 12px; cursor:pointer; font-size:12.5px; color:var(--muted);">Borrar evaluación de este ciclo</button></div>
+    </section>
+    <aside style="flex:1 1 260px; min-width:0; display:flex; flex-direction:column; gap:12px;">
+      <div style="background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:22px; display:flex; flex-direction:column; gap:12px;">
+        <span style="font-size:12.5px; color:var(--muted);">Nota final</span>
+        <div style="display:flex; align-items:baseline; gap:6px;"><span style="font-size:44px; font-weight:600; letter-spacing:-0.03em; font-family:'Geist Mono',monospace;">{{ ev.grade }}</span><span style="font-size:14px; color:var(--muted);">/ 100</span></div>
+        <div style="position:relative; height:8px; border-radius:6px; background:var(--surface2);"><div style="height:100%; width:{{ ev.gradeBar }}; background:var(--primary); border-radius:6px;"></div><div style="position:absolute; left:80%; top:-4px; bottom:-4px; width:2px; background:var(--green);" title="Umbral 80"></div></div>
+        <span style="align-self:flex-start; font-size:12.5px; padding:4px 10px; border-radius:999px; background:{{ ev.stBg }}; color:{{ ev.stFg }}; font-weight:600;">{{ ev.status }}</span>
+        <p style="margin:0; font-size:13.5px; line-height:1.55;">{{ ev.verdict }}</p>
+      </div>
+      <div style="background:var(--greenSoft); border-radius:12px; padding:18px; display:flex; flex-direction:column; gap:6px;">
+        <span style="font-size:12px; text-transform:uppercase; letter-spacing:.06em; color:var(--green); font-weight:600;">Criterio del módulo</span>
+        <p style="margin:0; font-size:13.5px; line-height:1.55;">{{ ev.criteria }}</p>
+      </div>
+      <p style="margin:0; font-size:12.5px; color:var(--muted); line-height:1.55;">{{ rule }}</p>
+    </aside>
+  </div>
+  <section style="background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:20px; overflow-x:auto;">
+    <h2 style="margin:0 0 10px; font-size:15px; font-weight:600;">Resumen de calificaciones</h2>
+    <div style="display:table; width:100%; border-collapse:collapse; font-size:13.5px; min-width:520px;">
+      <div style="display:table-header-group;"><div style="display:table-row; text-align:left; color:var(--muted); font-size:12px;"><div style="display:table-cell; font-weight:600; vertical-align:bottom; padding:8px 6px; font-weight:500;">Ciclo</div><div style="display:table-cell; font-weight:600; vertical-align:bottom; padding:8px 6px; font-weight:500;">Tema</div><div style="display:table-cell; font-weight:600; vertical-align:bottom; padding:8px 6px; font-weight:500; text-align:right;">Resolución</div><div style="display:table-cell; font-weight:600; vertical-align:bottom; padding:8px 6px; font-weight:500; text-align:right;">Nota</div><div style="display:table-cell; font-weight:600; vertical-align:bottom; padding:8px 6px; font-weight:500;">Estado</div></div></div>
+      <div style="display:table-row-group;">
+        <sc-for list="{{ evalSummary }}" as="r" hint-placeholder-count="20">
+          <div onClick="{{ r.go }}" style="display:table-row; border-top:1px solid var(--line); cursor:pointer;">
+            <div style="display:table-cell; vertical-align:top; padding:8px 6px; font-family:'Geist Mono',monospace;">{{ r.n }}</div><div style="display:table-cell; vertical-align:top; padding:8px 6px;">{{ r.title }}</div>
+            <div style="display:table-cell; vertical-align:top; padding:8px 6px; text-align:right; font-family:'Geist Mono',monospace;">{{ r.solving }}</div><div style="display:table-cell; vertical-align:top; padding:8px 6px; text-align:right; font-family:'Geist Mono',monospace; font-weight:600;">{{ r.grade }}</div>
+            <div style="display:table-cell; vertical-align:top; padding:8px 6px;"><span style="font-size:12px; padding:2px 8px; border-radius:999px; background:{{ r.stBg }}; color:{{ r.stFg }}; font-weight:500; white-space:nowrap;">{{ r.status }}</span></div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+</div>
+</sc-if>
+<sc-if value="{{ vQs }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex; flex-direction:column; gap:18px;">
+  <header style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:14px;">
+    <div style="display:flex; flex-direction:column; gap:6px; max-width:700px;">
+      <h1 style="margin:0; font-size:26px; font-weight:600; letter-spacing:-0.02em;">Banco de preguntas técnicas</h1>
+      <p style="margin:0; font-size:14.5px; color:var(--muted); line-height:1.55;">{{ qIntro }}</p>
+    </div>
+    <div role="tablist" style="display:flex; padding:4px; background:var(--surface2); border-radius:10px; gap:4px;">
+      <button onClick="{{ setList }}" style="padding:8px 14px; border:0; border-radius:7px; background:{{ listBg }}; font-weight:{{ listW }}; cursor:pointer; font-size:13.5px;">Lista</button>
+      <button onClick="{{ setPractice }}" style="padding:8px 14px; border:0; border-radius:7px; background:{{ pracBg }}; font-weight:{{ pracW }}; cursor:pointer; font-size:13.5px;">Modo práctica</button>
+    </div>
+  </header>
+  <div style="display:flex; gap:6px; overflow-x:auto; padding-bottom:2px;">
+    <sc-for list="{{ qCats }}" as="c" hint-placeholder-count="7">
+      <button onClick="{{ c.go }}" style="flex:none; padding:7px 12px; border:1px solid var(--line); border-radius:999px; background:{{ c.bg }}; color:{{ c.fg }}; cursor:pointer; font-size:13px; display:flex; gap:6px; align-items:center;"><span>{{ c.name }}</span><span style="font-family:'Geist Mono',monospace; font-size:11.5px; opacity:.75;">{{ c.count }}</span></button>
+    </sc-for>
+  </div>
+  <div style="display:flex; flex-wrap:wrap; gap:10px;">
+    <input value="{{ qSearch }}" onChange="{{ setQSearch }}" placeholder="Buscar pregunta…" aria-label="Buscar pregunta" style="flex:1 1 220px; padding:9px 12px; border:1px solid var(--line); border-radius:8px; background:var(--surface); font-size:14px;">
+    <select value="{{ qStatus }}" onChange="{{ setQStatus }}" aria-label="Filtrar por estado" style="padding:9px 10px; border:1px solid var(--line); border-radius:8px; background:var(--surface); font-size:14px;">
+      <sc-for list="{{ qStatusOpts }}" as="o" hint-placeholder-count="4"><option value="{{ o.v }}">{{ o.l }}</option></sc-for>
+    </select>
+    <span style="align-self:center; font-size:12.5px; color:var(--muted);">{{ qCount }} preguntas</span>
+  </div>
+  <sc-if value="{{ qEmpty }}" hint-placeholder-val="{{ false }}"><div style="padding:28px; text-align:center; color:var(--muted); font-size:14px; background:var(--surface); border:1px dashed var(--line); border-radius:12px;">No hay preguntas con estos filtros.</div></sc-if>
+  <sc-if value="{{ listOn }}" hint-placeholder-val="{{ true }}">
+    <div style="display:flex; flex-direction:column; gap:8px;">
+      <sc-for list="{{ qList }}" as="q" hint-placeholder-count="6">
+        <div style="background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:16px 18px; display:flex; flex-direction:column; gap:10px;">
+          <div style="display:flex; justify-content:space-between; gap:12px; align-items:flex-start;">
+            <div style="display:flex; flex-direction:column; gap:4px; min-width:0;"><span style="font-size:12px; color:var(--muted);">{{ q.cat }}</span><span style="font-size:15px; font-weight:500; line-height:1.45;">{{ q.q }}</span></div>
+            <span style="flex:none; font-size:12px; padding:3px 9px; border-radius:999px; background:{{ q.stBg }}; color:{{ q.stFg }}; font-weight:500;">{{ q.status }}</span>
+          </div>
+          <sc-if value="{{ q.open }}" hint-placeholder-val="{{ false }}"><div style="font-size:14px; line-height:1.6; background:var(--surface2); border-radius:8px; padding:12px 14px;"><strong style="font-weight:600;">Puntos clave:</strong> {{ q.a }}</div></sc-if>
+          <div style="display:flex; flex-wrap:wrap; gap:6px;">
+            <sc-if value="{{ showKey }}" hint-placeholder-val="{{ true }}"><button onClick="{{ q.toggle }}" style="padding:6px 11px; border:1px solid var(--line); background:var(--surface); border-radius:7px; cursor:pointer; font-size:12.5px;">{{ q.toggleLabel }}</button></sc-if>
+            <button onClick="{{ q.markOk }}" style="padding:6px 11px; border:1px solid var(--line); background:{{ q.okBg }}; color:{{ q.okFg }}; border-radius:7px; cursor:pointer; font-size:12.5px; font-weight:500;">Dominada</button>
+            <button onClick="{{ q.markReview }}" style="padding:6px 11px; border:1px solid var(--line); background:{{ q.rvBg }}; color:{{ q.rvFg }}; border-radius:7px; cursor:pointer; font-size:12.5px; font-weight:500;">Repasar</button>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </sc-if>
+  <sc-if value="{{ practiceOn }}" hint-placeholder-val="{{ false }}">
+    <sc-if value="{{ hasPq }}" hint-placeholder-val="{{ true }}">
+      <section style="background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:28px; display:flex; flex-direction:column; gap:18px; max-width:760px;">
+        <div style="display:flex; justify-content:space-between; font-size:12.5px; color:var(--muted); gap:10px; flex-wrap:wrap;"><span>{{ pq.cat }}</span><span style="font-family:'Geist Mono',monospace;">{{ pq.pos }} · {{ pq.status }}</span></div>
+        <div style="font-size:22px; font-weight:600; letter-spacing:-0.01em; line-height:1.35; text-wrap:pretty;">{{ pq.q }}</div>
+        <label style="display:flex; flex-direction:column; gap:6px; font-size:12.5px; color:var(--muted);">Explica con tus palabras y da un ejemplo (no se guarda)
+          <textarea value="{{ pAnswer }}" onChange="{{ setPAnswer }}" rows="4" style="padding:10px 12px; border:1px solid var(--line); border-radius:8px; background:var(--bg); font-size:14.5px; line-height:1.55; resize:vertical;"></textarea>
+        </label>
+        <sc-if value="{{ pHidden }}" hint-placeholder-val="{{ true }}"><div><button onClick="{{ reveal }}" style="padding:9px 14px; border:1px solid var(--line); background:var(--surface2); border-radius:8px; cursor:pointer; font-size:13.5px; font-weight:500;">Mostrar puntos clave</button></div></sc-if>
+        <sc-if value="{{ pReveal }}" hint-placeholder-val="{{ false }}"><div style="font-size:14.5px; line-height:1.6; background:var(--surface2); border-radius:8px; padding:14px 16px;"><strong style="font-weight:600;">Puntos clave:</strong> {{ pq.a }}</div></sc-if>
+        <div style="display:flex; flex-wrap:wrap; gap:8px; border-top:1px solid var(--line); padding-top:16px;">
+          <button onClick="{{ rateOk }}" style="padding:9px 14px; border:0; background:var(--green); color:#fff; border-radius:8px; cursor:pointer; font-size:13.5px; font-weight:500;">La domino</button>
+          <button onClick="{{ rateReview }}" style="padding:9px 14px; border:1px solid var(--line); background:var(--amberSoft); color:var(--amber); border-radius:8px; cursor:pointer; font-size:13.5px; font-weight:500;">Necesito repasar</button>
+          <button onClick="{{ skipQ }}" style="padding:9px 14px; border:1px solid var(--line); background:var(--surface); border-radius:8px; cursor:pointer; font-size:13.5px;">Saltar</button>
+          <button onClick="{{ shuffle }}" style="padding:9px 14px; border:1px solid var(--line); background:var(--surface); border-radius:8px; cursor:pointer; font-size:13.5px;">Aleatoria</button>
+        </div>
+      </section>
+    </sc-if>
+  </sc-if>
+  <div style="display:flex; flex-wrap:wrap; gap:16px;">
+    <section style="flex:1 1 340px; min-width:0; background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:20px; display:flex; flex-direction:column; gap:12px;">
+      <h2 style="margin:0; font-size:15px; font-weight:600;">Entrevista simulada · 90 min</h2>
+      <div style="display:flex; height:10px; border-radius:6px; overflow:hidden; gap:2px;"><sc-for list="{{ mock }}" as="r" hint-placeholder-count="6"><div title="{{ r.a }}" style="width:{{ r.w }}; background:var(--blue);"></div></sc-for></div>
+      <sc-for list="{{ mock }}" as="r" hint-placeholder-count="6"><div style="display:flex; gap:10px; font-size:13.5px; padding:6px 0; border-top:1px solid var(--line);"><span style="font-family:'Geist Mono',monospace; color:var(--muted); width:52px; flex:none;">{{ r.t }}</span><span>{{ r.a }}</span></div></sc-for>
+    </section>
+    <section style="flex:1 1 300px; min-width:0; background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:20px; display:flex; flex-direction:column; gap:10px;">
+      <h2 style="margin:0; font-size:15px; font-weight:600;">Plataformas para practicar</h2>
+      <sc-for list="{{ practicePlatforms }}" as="r" hint-placeholder-count="5"><div style="display:flex; flex-direction:column; gap:2px; padding:6px 0; border-top:1px solid var(--line);"><a href="{{ r.u }}" target="_blank" rel="noopener" style="font-size:14px; font-weight:500;">{{ r.n }} ↗</a><span style="font-size:12.5px; color:var(--muted);">{{ r.use }}</span></div></sc-for>
+    </section>
+  </div>
+</div>
+</sc-if>
+
+<sc-if value="{{ vPort }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex; flex-direction:column; gap:20px;">
+  <header style="display:flex; flex-direction:column; gap:6px;">
+    <h1 style="margin:0; font-size:26px; font-weight:600; letter-spacing:-0.02em;">Portafolio y empleo</h1>
+    <p style="margin:0; font-size:14.5px; color:var(--muted); max-width:740px; line-height:1.55;">Cada proyecto debe incluir repositorio, descripción del problema, capturas, instrucciones de instalación, funcionalidades, tecnologías, decisiones y limitaciones, datos ficticios de demostración y enlace a una demo cuando sea viable.</p>
+  </header>
+  <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:14px;">
+    <sc-for list="{{ projects }}" as="p" hint-placeholder-count="3">
+      <section style="background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:20px; display:flex; flex-direction:column; gap:12px;">
+        <div style="display:flex; justify-content:space-between; gap:10px; align-items:flex-start;">
+          <div style="display:flex; flex-direction:column; gap:3px;"><button onClick="{{ p.go }}" style="border:0; background:none; padding:0; text-align:left; cursor:pointer; font-size:12px; color:var(--blueInk);">{{ p.module }}</button><h2 style="margin:0; font-size:17px; font-weight:600;">{{ p.n }}</h2></div>
+          <span style="font-size:12px; padding:3px 9px; border-radius:999px; background:{{ p.stBg }}; color:{{ p.stFg }}; font-weight:500; white-space:nowrap;">{{ p.status }}</span>
+        </div>
+        <p style="margin:0; font-size:13px; color:var(--muted); line-height:1.5;">{{ p.skills }}</p>
+        <select value="{{ p.status }}" onChange="{{ p.setStatus }}" aria-label="Estado del proyecto" style="padding:8px 10px; border:1px solid var(--line); border-radius:8px; background:var(--bg); font-size:13.5px;"><sc-for list="{{ p.statusOpts }}" as="o" hint-placeholder-count="3"><option value="{{ o.v }}">{{ o.l }}</option></sc-for></select>
+        <input value="{{ p.repo }}" onChange="{{ p.setRepo }}" placeholder="Repositorio (https://github.com/…)" aria-label="Repositorio" style="padding:8px 10px; border:1px solid var(--line); border-radius:8px; background:var(--bg); font-size:13.5px;">
+        <input value="{{ p.demo }}" onChange="{{ p.setDemo }}" placeholder="Demo (https://…)" aria-label="Demo" style="padding:8px 10px; border:1px solid var(--line); border-radius:8px; background:var(--bg); font-size:13.5px;">
+        <div style="display:flex; gap:12px; font-size:13px;">
+          <sc-if value="{{ p.hasRepoLink }}" hint-placeholder-val="{{ false }}"><a href="{{ p.repo }}" target="_blank" rel="noopener">Repositorio ↗</a></sc-if>
+          <sc-if value="{{ p.hasDemoLink }}" hint-placeholder-val="{{ false }}"><a href="{{ p.demo }}" target="_blank" rel="noopener">Demo ↗</a></sc-if>
+        </div>
+        <div style="display:flex; align-items:center; gap:10px;"><div style="flex:1; height:6px; border-radius:6px; background:var(--surface2); overflow:hidden;"><div style="height:100%; width:{{ p.bar }}; background:var(--green);"></div></div><span style="font-size:12px; color:var(--muted); font-family:'Geist Mono',monospace;">{{ p.done }}/{{ p.total }}</span></div>
+        <div style="display:flex; flex-direction:column;">
+          <sc-for list="{{ p.reqs }}" as="r" hint-placeholder-count="9">
+            <label style="display:flex; gap:10px; align-items:center; padding:6px 0; border-top:1px solid var(--line); cursor:pointer; font-size:13.5px;"><input type="checkbox" checked="{{ r.done }}" onChange="{{ r.toggle }}" style="width:16px; height:16px; margin:0; accent-color:var(--green);"><span>{{ r.text }}</span></label>
+          </sc-for>
+        </div>
+        <textarea value="{{ p.notes }}" onChange="{{ p.setNotes }}" rows="3" placeholder="Decisiones técnicas, limitaciones, pendientes…" aria-label="Notas del proyecto" style="padding:8px 10px; border:1px solid var(--line); border-radius:8px; background:var(--bg); font-size:13.5px; line-height:1.5; resize:vertical;"></textarea>
+      </section>
+    </sc-for>
+  </div>
+  <section style="background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:22px; display:flex; flex-direction:column; gap:10px;">
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;"><h2 style="margin:0; font-size:15px; font-weight:600;">Checklist de competencias</h2><span style="font-size:12.5px; color:var(--muted); font-family:'Geist Mono',monospace;">{{ compDone }}/{{ compTotal }}</span></div>
+    <div style="height:6px; border-radius:6px; background:var(--surface2); overflow:hidden;"><div style="height:100%; width:{{ compBar }}; background:var(--green);"></div></div>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); column-gap:28px;">
+      <sc-for list="{{ comps }}" as="c" hint-placeholder-count="15">
+        <label style="display:flex; gap:10px; align-items:flex-start; padding:9px 0; border-top:1px solid var(--line); cursor:pointer;"><input type="checkbox" checked="{{ c.done }}" onChange="{{ c.toggle }}" style="width:17px; height:17px; margin:1px 0 0; accent-color:var(--green); flex:none;"><span style="font-size:14px; line-height:1.5;">{{ c.text }}</span></label>
+      </sc-for>
+    </div>
+    <p style="margin:4px 0 0; font-size:13px; color:var(--muted); line-height:1.55;">{{ compNote }}</p>
+  </section>
+  <section style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:14px;">
+    <div style="background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:20px; display:flex; flex-direction:column; gap:8px;"><h3 style="margin:0; font-size:14.5px; font-weight:600;">Hoja de vida</h3><p style="margin:0; font-size:13.5px; line-height:1.6; color:var(--muted);">{{ jobs.cv }}</p></div>
+    <div style="background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:20px; display:flex; flex-direction:column; gap:8px;"><h3 style="margin:0; font-size:14.5px; font-weight:600;">LinkedIn y GitHub</h3><p style="margin:0; font-size:13.5px; line-height:1.6; color:var(--muted);">{{ jobs.social }}</p></div>
+    <div style="background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:20px; display:flex; flex-direction:column; gap:8px;">
+      <h3 style="margin:0; font-size:14.5px; font-weight:600;">Plataformas y oportunidades</h3>
+      <div style="display:flex; flex-wrap:wrap; gap:6px;"><sc-for list="{{ jobLinks }}" as="l" hint-placeholder-count="5"><a href="{{ l.u }}" target="_blank" rel="noopener" style="font-size:12.5px; padding:4px 10px; border:1px solid var(--line); border-radius:999px;">{{ l.n }} ↗</a></sc-for></div>
+      <ul style="margin:4px 0 0; padding-left:18px; font-size:13.5px; line-height:1.55; color:var(--muted); display:flex; flex-direction:column; gap:4px;"><sc-for list="{{ jobs.tips }}" as="t" hint-placeholder-count="2"><li>{{ t }}</li></sc-for></ul>
+    </div>
+    <div style="background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:20px; display:flex; flex-direction:column; gap:8px;"><h3 style="margin:0; font-size:14.5px; font-weight:600;">Inglés técnico</h3><p style="margin:0; font-size:13.5px; line-height:1.6; color:var(--muted);">{{ jobs.english }}</p></div>
+  </section>
+</div>
+</sc-if>
+
+<sc-if value="{{ vBud }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex; flex-direction:column; gap:20px;">
+  <header style="display:flex; flex-direction:column; gap:6px;">
+    <h1 style="margin:0; font-size:26px; font-weight:600; letter-spacing:-0.02em;">Calculadora de inversión</h1>
+    <p style="margin:0; font-size:14.5px; color:var(--muted); max-width:740px; line-height:1.55;">{{ budgetIntro }} Los precios son estimaciones editables; verifica disponibilidad, idioma, temario y condiciones vigentes antes de comprar. No compres todos los cursos de inmediato.</p>
+  </header>
+  <div style="display:flex; flex-wrap:wrap; gap:16px; align-items:flex-start;">
+    <section style="flex:2 1 460px; min-width:0; display:flex; flex-direction:column; gap:16px;">
+      <div style="background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:20px; display:flex; flex-direction:column;">
+        <div style="display:flex; justify-content:space-between; margin-bottom:8px;"><h2 style="margin:0; font-size:15px; font-weight:600;">Cursos</h2><span style="font-size:12.5px; color:var(--muted);">{{ nSel }} seleccionados</span></div>
+        <sc-for list="{{ courses }}" as="c" hint-placeholder-count="6">
+          <div style="display:flex; flex-wrap:wrap; gap:10px 14px; align-items:center; padding:12px 0; border-top:1px solid var(--line); opacity:{{ c.op }};">
+            <input type="checkbox" checked="{{ c.sel }}" onChange="{{ c.toggle }}" aria-label="Incluir {{ c.n }}" style="width:18px; height:18px; margin:0; accent-color:var(--green);">
+            <div style="flex:1 1 200px; min-width:0; display:flex; flex-direction:column; gap:2px;">
+              <sc-if value="{{ c.hasU }}" hint-placeholder-val="{{ true }}"><a href="{{ c.u }}" target="_blank" rel="noopener" style="font-size:14px; font-weight:500;">{{ c.n }} ↗</a></sc-if>
+              <sc-if value="{{ c.noU }}" hint-placeholder-val="{{ false }}"><span style="font-size:14px; font-weight:500;">{{ c.n }}</span></sc-if>
+              <span style="font-size:12.5px; color:var(--muted);">{{ c.when }}</span>
+            </div>
+            <label style="display:flex; align-items:center; gap:6px; font-size:13px; color:var(--muted);">COP $<input type="number" min="0" step="1000" value="{{ c.price }}" onChange="{{ c.setPrice }}" style="width:120px; padding:8px 10px; border:1px solid var(--line); border-radius:8px; background:var(--bg); font-size:14px; font-family:'Geist Mono',monospace; text-align:right;"></label>
+          </div>
+        </sc-for>
+      </div>
+      <div style="background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:20px; display:flex; flex-direction:column; gap:12px;">
+        <h2 style="margin:0; font-size:15px; font-weight:600;">Otros costos (separados de los cursos)</h2>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(160px, 1fr)); gap:12px;">
+          <sc-for list="{{ extras }}" as="x" hint-placeholder-count="4">
+            <label style="display:flex; flex-direction:column; gap:6px; font-size:12.5px; color:var(--muted);">{{ x.label }}<input type="number" min="0" step="1000" value="{{ x.val }}" onChange="{{ x.set }}" style="padding:8px 10px; border:1px solid var(--line); border-radius:8px; background:var(--bg); font-size:14px; font-family:'Geist Mono',monospace; text-align:right;"></label>
+          </sc-for>
+        </div>
+      </div>
+    </section>
+    <aside style="flex:1 1 280px; min-width:0; background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:22px; display:flex; flex-direction:column; gap:14px;">
+      <div style="display:flex; flex-direction:column; gap:4px;"><span style="font-size:12.5px; color:var(--muted);">Inversión total estimada</span><span style="font-size:30px; font-weight:600; letter-spacing:-0.02em; font-family:'Geist Mono',monospace;">{{ grandTotal }}</span></div>
+      <div style="display:flex; flex-direction:column; gap:6px; font-size:13.5px;">
+        <div style="display:flex; justify-content:space-between;"><span style="color:var(--muted);">Cursos</span><span style="font-family:'Geist Mono',monospace;">{{ coursesTotal }}</span></div>
+        <div style="display:flex; justify-content:space-between;"><span style="color:var(--muted);">Otros costos</span><span style="font-family:'Geist Mono',monospace;">{{ extrasTotal }}</span></div>
+      </div>
+      <label style="display:flex; flex-direction:column; gap:6px; font-size:12.5px; color:var(--muted); border-top:1px solid var(--line); padding-top:14px;">Presupuesto de referencia (bootcamp)<input type="number" min="0" step="100000" value="{{ reference }}" onChange="{{ setReference }}" style="padding:8px 10px; border:1px solid var(--line); border-radius:8px; background:var(--bg); font-size:14px; font-family:'Geist Mono',monospace; text-align:right;"></label>
+      <div style="display:flex; flex-direction:column; gap:8px;">
+        <div style="display:flex; flex-direction:column; gap:4px;"><span style="font-size:12px; color:var(--muted);">Tu ruta</span><div style="height:12px; border-radius:4px; background:var(--surface2);"><div style="height:100%; width:{{ totalBar }}; min-width:3px; background:var(--green); border-radius:4px;"></div></div></div>
+        <div style="display:flex; flex-direction:column; gap:4px;"><span style="font-size:12px; color:var(--muted);">Referencia · {{ refLabel }}</span><div style="height:12px; border-radius:4px; background:var(--surface2);"><div style="height:100%; width:{{ refBar }}; background:var(--primary); border-radius:4px;"></div></div></div>
+      </div>
+      <div style="display:flex; justify-content:space-between; font-size:13.5px; border-top:1px solid var(--line); padding-top:12px;"><span style="color:var(--muted);">{{ diffLabel }}</span><span style="font-family:'Geist Mono',monospace; font-weight:600;">{{ diff }}</span></div>
+      <p style="margin:0; font-size:12px; color:var(--muted); line-height:1.5;">Comparación ilustrativa: no implica que las modalidades ofrezcan servicios equivalentes ni que se eviten obligaciones contractuales.</p>
+    </aside>
+  </div>
+  <section style="background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:20px; display:flex; flex-direction:column; gap:10px;">
+    <h2 style="margin:0; font-size:15px; font-weight:600;">Escenarios de referencia (COP)</h2>
+    <ul style="margin:0; padding-left:20px; display:flex; flex-direction:column; gap:6px; font-size:14px; line-height:1.55;"><sc-for list="{{ scenarios }}" as="x" hint-placeholder-count="6"><li>{{ x }}</li></sc-for></ul>
+  </section>
+  <section style="background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:20px; overflow-x:auto;">
+    <h2 style="margin:0 0 10px; font-size:15px; font-weight:600;">Comparación de plataformas educativas</h2>
+    <div style="display:table; width:100%; border-collapse:collapse; font-size:13.5px; min-width:560px;">
+      <div style="display:table-header-group;"><div style="display:table-row; text-align:left; color:var(--muted); font-size:12px;"><div style="display:table-cell; font-weight:600; vertical-align:bottom; padding:8px 6px; font-weight:500;">Plataforma</div><div style="display:table-cell; font-weight:600; vertical-align:bottom; padding:8px 6px; font-weight:500;">Modelo de costo</div><div style="display:table-cell; font-weight:600; vertical-align:bottom; padding:8px 6px; font-weight:500;">Recomendación</div></div></div>
+      <div style="display:table-row-group;"><sc-for list="{{ platforms }}" as="p" hint-placeholder-count="9"><div style="display:table-row; border-top:1px solid var(--line);"><div style="display:table-cell; vertical-align:top; padding:9px 6px;"><a href="{{ p.u }}" target="_blank" rel="noopener" style="font-weight:500;">{{ p.n }} ↗</a></div><div style="display:table-cell; vertical-align:top; padding:9px 6px; color:var(--muted);">{{ p.cost }}</div><div style="display:table-cell; vertical-align:top; padding:9px 6px;">{{ p.rec }}</div></div></sc-for></div>
+    </div>
+  </section>
+  <section style="background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:20px; display:flex; flex-direction:column; gap:10px;">
+    <h2 style="margin:0; font-size:15px; font-weight:600;">Recomendación de compra</h2>
+    <p style="margin:0; font-size:14px; line-height:1.6;">{{ purchaseIntro }}</p>
+    <sc-for list="{{ purchase }}" as="p" hint-placeholder-count="3"><div style="display:flex; flex-direction:column; gap:2px; padding:8px 0; border-top:1px solid var(--line);"><a href="{{ p.u }}" target="_blank" rel="noopener" style="font-size:14px; font-weight:500;">{{ p.n }} ↗</a><span style="font-size:13px; color:var(--muted);">{{ p.d }}</span></div></sc-for>
+    <p style="margin:0; font-size:12.5px; color:var(--muted); line-height:1.55;">{{ purchaseNote }}</p>
+  </section>
+</div>
+</sc-if>
+<sc-if value="{{ vProg }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex; flex-direction:column; gap:20px;">
+  <header style="display:flex; flex-direction:column; gap:6px;">
+    <div style="font-size:12.5px; color:var(--muted);">Versión {{ meta.version }} · {{ meta.duration }}</div>
+    <h1 style="margin:0; font-size:26px; font-weight:600; letter-spacing:-0.02em;">{{ meta.title }}</h1>
+    <p style="margin:0; font-size:14.5px; color:var(--muted); max-width:740px; line-height:1.55;">{{ meta.lead }} {{ meta.context }}</p>
+  </header>
+  <div style="display:flex; gap:6px; overflow-x:auto; padding-bottom:2px;">
+    <sc-for list="{{ gTabs }}" as="t" hint-placeholder-count="6"><button onClick="{{ t.go }}" style="flex:none; padding:7px 13px; border:1px solid var(--line); border-radius:999px; background:{{ t.bg }}; color:{{ t.fg }}; cursor:pointer; font-size:13px;">{{ t.label }}</button></sc-for>
+  </div>
+  <sc-if value="{{ gProp }}" hint-placeholder-val="{{ true }}">
+    <div style="display:flex; flex-direction:column; gap:16px;">
+      <section style="background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:22px; display:flex; flex-direction:column; gap:10px;">
+        <h2 style="margin:0; font-size:16px; font-weight:600;">Propósito del programa</h2>
+        <p style="margin:0; font-size:14.5px; line-height:1.6; max-width:780px;">{{ purposeIntro }}</p>
+        <div style="font-size:13px; color:var(--muted); margin-top:4px;">Al finalizar, el estudiante deberá poder:</div>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); column-gap:28px;">
+          <sc-for list="{{ outcomes }}" as="o" hint-placeholder-count="8"><label style="display:flex; gap:10px; align-items:flex-start; padding:9px 0; border-top:1px solid var(--line); cursor:pointer;"><input type="checkbox" checked="{{ o.done }}" onChange="{{ o.toggle }}" style="width:17px; height:17px; margin:1px 0 0; accent-color:var(--green); flex:none;"><span style="font-size:14px; line-height:1.5;">{{ o.text }}</span></label></sc-for>
+        </div>
+      </section>
+      <section style="background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:22px; display:flex; flex-direction:column; gap:10px;">
+        <h2 style="margin:0; font-size:16px; font-weight:600;">Antes de invertir dinero</h2>
+        <sc-for list="{{ beforeInvest }}" as="b" hint-placeholder-count="4">
+          <div style="display:flex; flex-direction:column; gap:6px; padding:9px 0; border-top:1px solid var(--line);">
+            <span style="font-size:14px; line-height:1.55;">{{ b.t }}</span>
+            <sc-if value="{{ b.hasLinks }}" hint-placeholder-val="{{ false }}"><div style="display:flex; flex-wrap:wrap; gap:6px;"><sc-for list="{{ b.links }}" as="l" hint-placeholder-count="4"><a href="{{ l.u }}" target="_blank" rel="noopener" style="font-size:12.5px; padding:4px 10px; border:1px solid var(--line); border-radius:999px;">{{ l.n }} ↗</a></sc-for></div></sc-if>
+          </div>
+        </sc-for>
+      </section>
+    </div>
+  </sc-if>
+  <sc-if value="{{ gRitmo }}" hint-placeholder-val="{{ false }}">
+    <div style="display:flex; flex-direction:column; gap:16px;">
+      <section style="background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:22px; display:flex; flex-direction:column; gap:12px;">
+        <h2 style="margin:0; font-size:16px; font-weight:600;">Regla de oro: respetar el descanso</h2>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(190px, 1fr)); gap:10px;">
+          <sc-for list="{{ restRows }}" as="r" hint-placeholder-count="4"><div style="background:{{ r.bg }}; border-radius:10px; padding:14px; display:flex; flex-direction:column; gap:4px;"><span style="font-size:14px; font-weight:600;">{{ r.a }} · {{ r.b }}</span><span style="font-size:13px; line-height:1.45;">Estudio: {{ r.c }}</span></div></sc-for>
+        </div>
+        <div style="font-size:14px; font-weight:600;">Total: 21 días · 20 h</div>
+        <p style="margin:0; font-size:14px; line-height:1.6; color:var(--muted);">{{ restNote }}</p>
+        <div style="display:flex; flex-direction:column; gap:8px; margin-top:4px;">
+          <sc-for list="{{ periods }}" as="p" hint-placeholder-count="4"><div style="display:grid; grid-template-columns:80px minmax(0,1fr) 60px; gap:10px; align-items:center; font-size:13px;"><span style="color:var(--muted);">{{ p.a }}</span><div style="height:8px; border-radius:4px; background:var(--surface2);"><div style="height:100%; width:{{ p.w }}; background:var(--blue); border-radius:4px;"></div></div><span style="font-family:'Geist Mono',monospace; text-align:right;">{{ p.h }} h</span></div></sc-for>
+        </div>
+        <p style="margin:0; font-size:13.5px; line-height:1.6; color:var(--muted);">{{ restNote2 }}</p>
+      </section>
+      <section style="background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:22px; display:flex; flex-direction:column; gap:12px;">
+        <h2 style="margin:0; font-size:16px; font-weight:600;">Metodología de cada jornada (4 h)</h2>
+        <div style="display:flex; height:12px; border-radius:6px; overflow:hidden; gap:2px;"><sc-for list="{{ method }}" as="m" hint-placeholder-count="4"><div style="width:{{ m.w }}; background:var(--blue);"></div></sc-for></div>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:10px;">
+          <sc-for list="{{ method }}" as="m" hint-placeholder-count="4"><div style="border:1px solid var(--line); border-radius:10px; padding:12px; display:flex; flex-direction:column; gap:3px;"><span style="font-size:12px; font-family:'Geist Mono',monospace; color:var(--muted);">{{ m.time }} · {{ m.min }}</span><span style="font-size:14px; font-weight:500;">{{ m.act }}</span></div></sc-for>
+        </div>
+        <p style="margin:0; font-size:14px; line-height:1.6; color:var(--muted);">{{ methodNote }}</p>
+      </section>
+    </div>
+  </sc-if>
+  <sc-if value="{{ gStack }}" hint-placeholder-val="{{ false }}">
+    <div style="display:flex; flex-direction:column; gap:16px;">
+      <section style="background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:22px; display:flex; flex-direction:column; gap:12px;">
+        <h2 style="margin:0; font-size:16px; font-weight:600;">Stack tecnológico</h2>
+        <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(200px, 1fr)); gap:8px;">
+          <sc-for list="{{ stack }}" as="x" hint-placeholder-count="12"><div style="border:1px solid var(--line); border-radius:10px; padding:12px; display:flex; flex-direction:column; gap:3px;"><span style="font-size:14px; font-weight:600;">{{ x.n }}</span><span style="font-size:12.5px; color:var(--muted);">{{ x.d }}</span></div></sc-for>
+        </div>
+        <p style="margin:0; font-size:14px; line-height:1.6; color:var(--muted);">{{ stackNote }}</p>
+      </section>
+      <section style="background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:22px; overflow-x:auto;">
+        <h2 style="margin:0 0 10px; font-size:16px; font-weight:600;">Malla curricular</h2>
+        <div style="display:table; width:100%; border-collapse:collapse; font-size:13.5px; min-width:540px;">
+          <div style="display:table-header-group;"><div style="display:table-row; text-align:left; color:var(--muted); font-size:12px;"><div style="display:table-cell; font-weight:600; vertical-align:bottom; padding:8px 6px; font-weight:500;">Módulo</div><div style="display:table-cell; font-weight:600; vertical-align:bottom; padding:8px 6px; font-weight:500;">Ciclos</div><div style="display:table-cell; font-weight:600; vertical-align:bottom; padding:8px 6px; font-weight:500; text-align:right;">Horas</div><div style="display:table-cell; font-weight:600; vertical-align:bottom; padding:8px 6px; font-weight:500;">Entregable principal</div></div></div>
+          <div style="display:table-row-group;">
+            <sc-for list="{{ malla }}" as="m" hint-placeholder-count="9"><div onClick="{{ m.go }}" style="display:table-row; border-top:1px solid var(--line); cursor:pointer;"><div style="display:table-cell; vertical-align:top; padding:9px 6px; font-weight:500;">{{ m.name }}</div><div style="display:table-cell; vertical-align:top; padding:9px 6px; font-family:'Geist Mono',monospace;">{{ m.cycles }}</div><div style="display:table-cell; vertical-align:top; padding:9px 6px; text-align:right; font-family:'Geist Mono',monospace;">{{ m.hours }}</div><div style="display:table-cell; vertical-align:top; padding:9px 6px;">{{ m.del }}</div></div></sc-for>
+            <div style="display:table-row; border-top:2px solid var(--line); font-weight:600;"><div style="display:table-cell; vertical-align:top; padding:9px 6px;">Total</div><div style="display:table-cell; vertical-align:top; padding:9px 6px; font-family:'Geist Mono',monospace;">20</div><div style="display:table-cell; vertical-align:top; padding:9px 6px; text-align:right; font-family:'Geist Mono',monospace;">400</div><div style="display:table-cell; vertical-align:top; padding:9px 6px;">420 días calendario</div></div>
+          </div>
+        </div>
+        <p style="margin:12px 0 0; font-size:13.5px; line-height:1.6; color:var(--muted);">{{ curriculumNote }}</p>
+      </section>
+    </div>
+  </sc-if>
+  <sc-if value="{{ gCrono }}" hint-placeholder-val="{{ false }}">
+    <div style="display:flex; flex-direction:column; gap:16px;">
+      <section style="background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:22px; display:flex; flex-direction:column; gap:4px;">
+        <h2 style="margin:0 0 8px; font-size:16px; font-weight:600;">Calendario de los 20 ciclos</h2>
+        <sc-for list="{{ schedule }}" as="r" hint-placeholder-count="20">
+          <button onClick="{{ r.go }}" style="display:grid; grid-template-columns:34px 86px minmax(0,1fr) minmax(60px,160px) 48px; gap:12px; align-items:center; width:100%; text-align:left; border:0; border-top:1px solid var(--line); background:none; cursor:pointer; padding:8px 0; font-size:13.5px;">
+            <span style="font-family:'Geist Mono',monospace; color:var(--muted);">{{ r.n }}</span><span style="font-family:'Geist Mono',monospace; font-size:12px; color:var(--muted);">días {{ r.days }}</span><span style="font-weight:500; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">{{ r.t }}</span>
+            <span style="height:6px; border-radius:4px; background:var(--surface2); display:block;"><span style="display:block; height:100%; width:{{ r.w }}; background:var(--blue); border-radius:4px;"></span></span><span style="font-family:'Geist Mono',monospace; text-align:right;">{{ r.h }} h</span>
+          </button>
+        </sc-for>
+        <p style="margin:10px 0 0; font-size:13.5px; line-height:1.6; color:var(--muted);">{{ cyclePattern }}</p>
+      </section>
+      <section style="background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:22px; display:flex; flex-direction:column; gap:12px;">
+        <h2 style="margin:0; font-size:16px; font-weight:600;">Hitos aproximados</h2>
+        <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(170px, 1fr)); gap:8px;">
+          <sc-for list="{{ milestones }}" as="m" hint-placeholder-count="9"><div style="border-left:2px solid var(--blue); padding:6px 12px; display:flex; flex-direction:column; gap:2px;"><span style="font-size:12px; font-family:'Geist Mono',monospace; color:var(--muted);">{{ m.a }}</span><span style="font-size:14px; font-weight:500;">{{ m.b }}</span></div></sc-for>
+        </div>
+        <p style="margin:0; font-size:13.5px; line-height:1.6; color:var(--muted);">{{ milestonesNote }}</p>
+      </section>
+    </div>
+  </sc-if>
+  <sc-if value="{{ gIa }}" hint-placeholder-val="{{ false }}">
+    <section style="background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:22px; display:flex; flex-direction:column; gap:12px;">
+      <h2 style="margin:0; font-size:16px; font-weight:600;">Inteligencia artificial como tutor</h2>
+      <p style="margin:0; font-size:14.5px; line-height:1.6;">{{ aiIntro }}</p>
+      <div style="display:flex; justify-content:space-between; align-items:center;"><span style="font-size:13px; color:var(--muted);">Prompt para copiar y utilizar</span><button onClick="{{ copyPrompt }}" style="padding:7px 12px; border:0; background:var(--primary); color:var(--onPrimary); border-radius:8px; cursor:pointer; font-size:13px; font-weight:500;">Copiar prompt</button></div>
+      <pre style="margin:0; padding:16px; background:var(--code); border:1px solid var(--line); border-radius:10px; font-family:'Geist Mono',monospace; font-size:12.5px; line-height:1.65; white-space:pre-wrap; overflow-x:auto;">{{ prompt }}</pre>
+    </section>
+  </sc-if>
+  <sc-if value="{{ gPerfil }}" hint-placeholder-val="{{ false }}">
+    <section style="background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:22px; display:flex; flex-direction:column; gap:4px;">
+      <h2 style="margin:0 0 8px; font-size:16px; font-weight:600;">Perfil profesional esperado al finalizar</h2>
+      <sc-for list="{{ profile }}" as="p" hint-placeholder-count="12">
+        <div style="display:grid; grid-template-columns:minmax(0,1fr) 120px 140px; gap:12px; align-items:center; padding:9px 0; border-top:1px solid var(--line); font-size:14px;">
+          <span style="font-weight:500;">{{ p.a }}</span>
+          <span style="display:grid; grid-template-columns:repeat(3,1fr); gap:3px;"><span style="height:8px; border-radius:2px; background:{{ p.s1 }};"></span><span style="height:8px; border-radius:2px; background:{{ p.s2 }};"></span><span style="height:8px; border-radius:2px; background:{{ p.s3 }};"></span></span>
+          <span style="font-size:13px; color:var(--muted);">{{ p.lvl }}</span>
+        </div>
+      </sc-for>
+      <p style="margin:10px 0 0; font-size:13.5px; line-height:1.6; color:var(--muted);">{{ profileNote }}</p>
+    </section>
+  </sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{ vData }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex; flex-direction:column; gap:20px; max-width:760px;">
+  <header style="display:flex; flex-direction:column; gap:6px;">
+    <h1 style="margin:0; font-size:26px; font-weight:600; letter-spacing:-0.02em;">Datos y respaldo</h1>
+    <p style="margin:0; font-size:14.5px; color:var(--muted); line-height:1.55;">Todo el progreso se guarda solo en este navegador (localStorage). No hay cuentas, servidores ni recolección de datos personales. Exporta un archivo JSON para respaldar o mover tu progreso a otro dispositivo.</p>
+  </header>
+  <section style="background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:20px; display:flex; flex-direction:column; gap:4px;">
+    <sc-for list="{{ stats }}" as="x" hint-placeholder-count="5"><div style="display:flex; justify-content:space-between; padding:8px 0; border-top:1px solid var(--line); font-size:14px;"><span style="color:var(--muted);">{{ x.a }}</span><span style="font-family:'Geist Mono',monospace;">{{ x.b }}</span></div></sc-for>
+  </section>
+  <section style="background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:20px; display:flex; flex-direction:column; gap:14px;">
+    <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+      <button onClick="{{ exportJson }}" style="padding:9px 16px; border:0; background:var(--primary); color:var(--onPrimary); border-radius:8px; cursor:pointer; font-size:13.5px; font-weight:500;">Exportar progreso (.json)</button>
+      <label style="padding:9px 16px; border:1px solid var(--line); background:var(--surface); border-radius:8px; cursor:pointer; font-size:13.5px; font-weight:500;">Importar progreso<input type="file" accept=".json,application/json" onChange="{{ importFile }}" style="display:none;"></label>
+    </div>
+    <p style="margin:0; font-size:12.5px; color:var(--muted);">Importar reemplaza el progreso actual de este navegador.</p>
+  </section>
+  <section style="background:var(--redSoft); border-radius:12px; padding:20px; display:flex; flex-direction:column; gap:10px;">
+    <h2 style="margin:0; font-size:15px; font-weight:600; color:var(--red);">Reiniciar progreso</h2>
+    <p style="margin:0; font-size:13.5px; line-height:1.55;">Borra temas, bitácora, evaluaciones, notas, presupuesto y preguntas marcadas. Exporta un respaldo antes.</p>
+    <sc-if value="{{ noConfirm }}" hint-placeholder-val="{{ true }}"><div><button onClick="{{ askReset }}" style="padding:8px 14px; border:1px solid var(--red); background:transparent; color:var(--red); border-radius:8px; cursor:pointer; font-size:13.5px; font-weight:500;">Reiniciar…</button></div></sc-if>
+    <sc-if value="{{ confirmReset }}" hint-placeholder-val="{{ false }}"><div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;"><span style="font-size:13.5px; font-weight:600;">¿Seguro? Esta acción no se puede deshacer.</span><button onClick="{{ doReset }}" style="padding:8px 14px; border:0; background:var(--red); color:#fff; border-radius:8px; cursor:pointer; font-size:13.5px; font-weight:500;">Sí, reiniciar</button><button onClick="{{ cancelReset }}" style="padding:8px 14px; border:1px solid var(--line); background:var(--surface); border-radius:8px; cursor:pointer; font-size:13.5px;">Cancelar</button></div></sc-if>
+  </section>
+  <p style="margin:0; font-size:13px; color:var(--muted);">Versión imprimible: <a href="Ruta%20Full%20Stack%20-%20PDF.dc.html" target="_blank">abrir guía en formato A4</a>.</p>
+</div>
+</sc-if>
+</div>
+</main>
+<sc-if value="{{ hasToast }}" hint-placeholder-val="{{ false }}"><div role="status" data-noprint="1" style="position:fixed; bottom:20px; left:50%; transform:translateX(-50%); background:var(--primary); color:var(--onPrimary); padding:10px 16px; border-radius:10px; font-size:13.5px; z-index:60; box-shadow:0 8px 24px rgba(0,0,0,.18);">{{ toast }}</div></sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;defaultView&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;dashboard&quot;,&quot;roadmap&quot;,&quot;modules&quot;,&quot;calendar&quot;,&quot;questions&quot;],&quot;default&quot;:&quot;dashboard&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;showKeyPoints&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;}}">
+class Component extends DCLogic {
+  KEY = 'rutaFullStack.v1';
+  state = this.initState();
+
+  initState() {
+    let store = this.defaults(), ok = true;
+    try {
+      const raw = localStorage.getItem(this.KEY);
+      if (raw) store = Object.assign(store, JSON.parse(raw));
+      localStorage.setItem(this.KEY + '.test', '1'); localStorage.removeItem(this.KEY + '.test');
+    } catch (e) { ok = false; }
+    const v = this.props.defaultView;
+    return { view: v && v !== 'dashboard' ? v : 'dashboard', modId: 1, cycleN: 1, navOpen: false, w: window.innerWidth, store, storageOk: ok,
+      qCat: 'all', qStatus: 'all', qSearch: '', open: {}, practice: false, pIdx: 0, pReveal: false, pAnswer: '',
+      evalN: 1, calOffset: 0, guideTab: 'proposito', toast: '', draft: null, confirmReset: false, focused: false };
+  }
+  defaults() {
+    const dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    return { v: 1, theme: dark ? 'dark' : 'light', startDate: this.iso(new Date()), startPos: 1, skipped: {}, checks: {}, logs: [], notes: {}, evals: {},
+      budget: { prices: {}, sel: {}, extras: { equipo: 0, internet: 0, hosting: 0, mentorias: 0 }, reference: 12000000 }, qs: {}, portfolio: {} };
+  }
+  componentDidMount() {
+    this._rs = () => this.setState({ w: window.innerWidth });
+    window.addEventListener('resize', this._rs);
+    const done = () => { const c = this.currentCycle(this.state.store); this.setState({ focused: true, cycleN: c, modId: this.modOf(c), evalN: c }); };
+    if (window.PENSUM) done();
+    else this._poll = setInterval(() => { if (window.PENSUM) { clearInterval(this._poll); done(); } }, 40);
+    this.applyTheme();
+  }
+  componentDidUpdate() { this.applyTheme(); }
+  componentWillUnmount() { window.removeEventListener('resize', this._rs); clearInterval(this._poll); clearTimeout(this._tt); }
+  applyTheme() { document.documentElement.setAttribute('data-theme', this.state.store.theme); document.documentElement.lang = 'es'; }
+
+  iso(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+  parse(s) { const p = String(s || '').split('-').map(Number); return (p[0] && p[1] && p[2]) ? new Date(p[0], p[1] - 1, p[2]) : new Date(); }
+  addDays(d, n) { return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n); }
+  diffDays(a, b) { return Math.round((Date.UTC(b.getFullYear(), b.getMonth(), b.getDate()) - Date.UTC(a.getFullYear(), a.getMonth(), a.getDate())) / 86400000); }
+  fmt(iso, o) { return this.parse(iso).toLocaleDateString('es-CO', o); }
+  cop(n) { return new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP', maximumFractionDigits: 0 }).format(Number(n) || 0); }
+  pct(a, b) { return b ? Math.round(a / b * 100) : 0; }
+
+  upd(fn) {
+    this.setState(s => {
+      const store = JSON.parse(JSON.stringify(s.store)); fn(store);
+      let ok = true; try { localStorage.setItem(this.KEY, JSON.stringify(store)); } catch (e) { ok = false; }
+      return { store, storageOk: ok };
+    });
+  }
+  say(msg) { clearTimeout(this._tt); this.setState({ toast: msg }); this._tt = setTimeout(() => this.setState({ toast: '' }), 2200); }
+  go(view, extra) { this.setState(Object.assign({ view, navOpen: false }, extra || {})); window.scrollTo(0, 0); }
+  modOf(n) { const c = window.PENSUM.cycles.find(c => c.n === n); return c ? c.module : 1; }
+  openCycle(n) { this.go('modules', { modId: this.modOf(n), cycleN: n }); }
+
+  evalOf(st, n) {
+    const e = st.evals[n] || {}; const W = { concepts: .2, solving: .3, quality: .2, deliverable: .2, git: .1 }; const ks = Object.keys(W);
+    const filled = ks.filter(k => e[k] !== undefined && e[k] !== '' && e[k] !== null);
+    let grade = null, status = 'Pendiente';
+    if (filled.length === 5) { grade = Math.round(ks.reduce((a, k) => a + Number(e[k]) * W[k], 0) * 10) / 10; status = (grade >= 80 && Number(e.solving) >= 70) ? 'Aprobado' : 'Requiere refuerzo'; }
+    else if (filled.length > 0) status = 'En progreso';
+    return { e, grade, status };
+  }
+  cycleStatus(st, c) {
+    const ev = this.evalOf(st, c.n); const done = c.topicItems.filter(t => st.checks[t.id]).length;
+    if (ev.status === 'Aprobado' || ev.status === 'Requiere refuerzo') return ev.status;
+    return (done > 0 || ev.status === 'En progreso') ? 'En curso' : 'Pendiente';
+  }
+  currentCycle(st) { const c = window.PENSUM.cycles.find(c => this.evalOf(st, c.n).status !== 'Aprobado'); return c ? c.n : 20; }
+  stc(label) {
+    const m = { 'Aprobado': ['var(--greenSoft)', 'var(--green)'], 'Requiere refuerzo': ['var(--amberSoft)', 'var(--amber)'], 'En curso': ['var(--blueSoft)', 'var(--blueInk)'], 'En progreso': ['var(--blueSoft)', 'var(--blueInk)'], 'Publicado': ['var(--greenSoft)', 'var(--green)'], 'En desarrollo': ['var(--blueSoft)', 'var(--blueInk)'], 'Dominada': ['var(--greenSoft)', 'var(--green)'], 'Repasar': ['var(--amberSoft)', 'var(--amber)'] };
+    const v = m[label] || ['var(--surface2)', 'var(--muted)']; return { bg: v[0], fg: v[1] };
+  }
+  typeAt(pos) { return pos <= 7 ? 'day' : pos === 8 ? 'rec' : pos <= 10 ? 'study' : pos <= 17 ? 'night' : pos === 18 ? 'rec' : 'study'; }
+  schedule(st) {
+    const key = st.startDate + '|' + st.startPos + '|' + Object.keys(st.skipped).sort().join(',');
+    if (this._sk === key) return this._s;
+    const start = this.parse(st.startDate), byIso = {}, list = []; let k = 0;
+    for (let i = 0; i < 2500 && k < 100; i++) {
+      const pos = ((i + Number(st.startPos) - 1) % 21) + 1; if (this.typeAt(pos) !== 'study') continue;
+      const iso = this.iso(this.addDays(start, i)); if (st.skipped[iso]) continue;
+      k++; const e = { iso, k, cycle: Math.ceil(k / 5), j: ((k - 1) % 5) + 1 }; byIso[iso] = e; list.push(e);
+    }
+    this._sk = key; this._s = { byIso, list, start }; return this._s;
+  }
+  dayInfo(st, sch, d) {
+    const i = this.diffDays(sch.start, d); if (i < 0) return { type: 'before' };
+    const pos = ((i + Number(st.startPos) - 1) % 21) + 1, iso = this.iso(d);
+    return { pos, type: this.typeAt(pos), iso, session: sch.byIso[iso], skipped: !!st.skipped[iso] };
+  }
+  field(path, num) {
+    return (e) => { const v = e.target.type === 'checkbox' ? e.target.checked : (num ? (e.target.value === '' ? '' : Math.max(0, Number(e.target.value))) : e.target.value); this.upd(st => { let o = st; for (let i = 0; i < path.length - 1; i++) { if (o[path[i]] == null || typeof o[path[i]] !== 'object') o[path[i]] = {}; o = o[path[i]]; } o[path[path.length - 1]] = v; }); };
+  }
+  toggleCheck(id) { return () => this.upd(st => { if (st.checks[id]) delete st.checks[id]; else st.checks[id] = true; }); }
+
+  renderVals() {
+    const P = window.PENSUM, s = this.state, st = s.store, isMobile = s.w < 900, dark = st.theme === 'dark';
+    const base = {
+      isMobile, mainMargin: isMobile ? '0' : '256px', mainPad: isMobile ? '18px 16px 72px' : '32px 40px 80px',
+      sideX: (isMobile && !s.navOpen) ? '-100%' : '0', showOverlay: isMobile && s.navOpen,
+      toggleNav: () => this.setState({ navOpen: !s.navOpen }), closeNav: () => this.setState({ navOpen: false }),
+      themeLabel: dark ? 'Modo claro' : 'Modo oscuro', themeIcon: dark ? '☀' : '☾',
+      toggleTheme: () => this.upd(x => { x.theme = x.theme === 'dark' ? 'light' : 'dark'; }),
+      storageWarn: !s.storageOk, storageLine: s.storageOk ? 'Progreso guardado en este navegador. Exporta un respaldo con regularidad.' : 'Sin almacenamiento local: exporta tu progreso.',
+      hasToast: !!s.toast, toast: s.toast, k: {}, cur: {}
+    };
+    if (!P) return base;
+    const today = new Date(), todayIso = this.iso(today), sch = this.schedule(st);
+    const goTo = (v, x) => () => this.go(v, x);
+
+    // cycles & modules
+    const ci = {}; let topicsDone = 0, topicsTotal = 0, cyclesApproved = 0;
+    P.cycles.forEach(c => {
+      const done = c.topicItems.filter(t => st.checks[t.id]).length; topicsDone += done; topicsTotal += c.topicItems.length;
+      const status = this.cycleStatus(st, c); if (status === 'Aprobado') cyclesApproved++;
+      ci[c.n] = { c, done, total: c.topicItems.length, status, ev: this.evalOf(st, c.n) };
+    });
+    const hoursBy = {}; let hoursReal = 0;
+    st.logs.forEach(l => { const h = Number(l.hours) || 0; hoursReal += h; hoursBy[l.cycle] = (hoursBy[l.cycle] || 0) + h; });
+    hoursReal = Math.round(hoursReal * 10) / 10;
+    let modsApproved = 0;
+    const mi = {};
+    P.modules.forEach(m => {
+      const cs = m.cycles.map(n => ci[n]); const done = cs.reduce((a, x) => a + x.done, 0), total = cs.reduce((a, x) => a + x.total, 0);
+      const status = cs.every(x => x.status === 'Aprobado') ? 'Aprobado' : cs.some(x => x.status !== 'Pendiente') ? 'En curso' : 'Pendiente';
+      if (status === 'Aprobado') modsApproved++;
+      mi[m.id] = { m, done, total, status, num: String(m.id).padStart(2, '0') };
+    });
+    const curN = this.currentCycle(st), curC = ci[curN], curM = mi[curC.c.module];
+    const nextT = curC.c.topicItems.find(t => !st.checks[t.id]);
+    const plannedSessions = sch.list.filter(e => e.iso <= todayIso).length;
+    const qOk = P.questions.filter(q => st.qs[q.id] === 'ok').length, qReview = P.questions.filter(q => st.qs[q.id] === 'review').length;
+    const compDone = P.competencies.filter((c, i) => st.checks['comp-' + (i + 1)]).length;
+    const portStatus = id => ((st.portfolio[id] || {}).status) || 'No iniciado';
+    const k = {
+      topicsDone, topicsTotal, topicsPct: this.pct(topicsDone, topicsTotal), topicsBar: this.pct(topicsDone, topicsTotal) + '%',
+      hoursReal, hoursPlanned: plannedSessions * 4, hoursBar: Math.min(100, this.pct(hoursReal, 400)) + '%',
+      modsApproved, cyclesApproved, qOk, qReview, qTotal: P.questions.length, compDone, compTotal: P.competencies.length,
+      portLine: P.portfolio.filter(p => portStatus(p.id) === 'Publicado').length + ' de 3 publicados'
+    };
+    const cst = this.stc(curC.status);
+    const cur = { n: curN, title: curC.c.title, modNum: curM.num, modName: curM.m.short, done: curC.done, total: curC.total, bar: this.pct(curC.done, curC.total) + '%',
+      next: nextT ? nextT.text.replace(/`/g, '') : 'Todos los temas marcados. Completa la evaluación del ciclo ' + curN + '.', status: curC.status, stBg: cst.bg, stFg: cst.fg,
+      go: () => this.openCycle(curN), goEval: goTo('eval', { evalN: curN }) };
+
+    // today
+    const ti = this.dayInfo(st, sch, today);
+    let todayLine = '';
+    if (ti.type === 'before') todayLine = 'Tu ruta comienza el ' + this.fmt(st.startDate, { day: 'numeric', month: 'long' }) + '.';
+    else if (ti.session) todayLine = 'Hoy es jornada de estudio: ciclo ' + ti.session.cycle + ', jornada ' + ti.session.j + ' de 5 (4 h).';
+    else if (ti.skipped) todayLine = 'Jornada aplazada hoy. Descansa sin acumular horas de compensación.';
+    else if (ti.type === 'day') todayLine = 'Hoy: turno diurno (día ' + ti.pos + ' de 21). Sin obligación académica.';
+    else if (ti.type === 'night') todayLine = 'Hoy: turno nocturno (día ' + ti.pos + ' de 21). Sin obligación académica.';
+    else if (ti.type === 'rec') todayLine = 'Hoy: día de recuperación. Reservado para dormir y descansar.';
+    else todayLine = 'Hoy es día libre.';
+    const upcoming = sch.list.filter(e => e.iso >= todayIso).slice(0, 5).map(e => {
+      const d = this.diffDays(today, this.parse(e.iso));
+      return { label: this.fmt(e.iso, { weekday: 'short', day: 'numeric', month: 'short' }), rel: d === 0 ? 'Hoy' : d === 1 ? 'Mañana' : 'En ' + d + ' días', tag: 'C' + e.cycle + ' · J' + e.j };
+    });
+
+    const modRows = P.modules.map(m => { const x = mi[m.id], c = this.stc(x.status); return { num: x.num, name: m.name, short: m.short, bar: this.pct(x.done, x.total) + '%', status: x.status, stBg: c.bg, stFg: c.fg, segBg: x.status === 'Aprobado' ? 'var(--green)' : x.status === 'En curso' ? 'var(--blue)' : 'var(--surface2)', go: () => this.go('modules', { modId: m.id, cycleN: m.cycles[0] }) }; });
+
+    const NAV = [
+      ['Aprender', [['dashboard', 'Inicio', ''], ['roadmap', 'Roadmap', ''], ['modules', 'Módulos y ciclos', curN + '/20']]],
+      ['Planear', [['calendar', 'Calendario', ''], ['log', 'Bitácora de horas', hoursReal + ' h'], ['eval', 'Evaluación', cyclesApproved + '/20']]],
+      ['Prepararse', [['questions', 'Entrevistas', qOk + '/' + P.questions.length], ['portfolio', 'Portafolio y empleo', ''], ['budget', 'Inversión', '']]],
+      ['Referencia', [['program', 'Guía del programa', ''], ['data', 'Datos y respaldo', '']]]
+    ];
+    const titles = {}; NAV.forEach(g => g[1].forEach(n => titles[n[0]] = n[1]));
+    const navGroups = NAV.map(g => ({ label: g[0], items: g[1].map(n => { const on = s.view === n[0]; return { label: n[1], badge: n[2], current: on ? 'page' : undefined, bg: on ? 'var(--surface2)' : 'transparent', fg: on ? 'var(--ink)' : 'var(--muted)', weight: on ? 600 : 500, go: goTo(n[0]) }; }) }));
+
+    const out = Object.assign(base, {
+      k, cur, navGroups, pageTitle: titles[s.view], todayLong: today.toLocaleDateString('es-CO', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }), todayLine, upcoming, modRows,
+      goLog: goTo('log'), goCal: goTo('calendar'), goRoad: goTo('roadmap'), goQs: goTo('questions'), goPort: goTo('portfolio'),
+      vDash: s.view === 'dashboard', vRoad: s.view === 'roadmap', vMod: s.view === 'modules', vCal: s.view === 'calendar', vLog: s.view === 'log', vEval: s.view === 'eval',
+      vQs: s.view === 'questions', vPort: s.view === 'portfolio', vBud: s.view === 'budget', vProg: s.view === 'program', vData: s.view === 'data'
+    });
+    if (out.vRoad) Object.assign(out, this.roadVals(P, st, ci, mi));
+    if (out.vMod) Object.assign(out, this.modVals(P, st, ci, mi, hoursBy));
+    if (out.vCal) Object.assign(out, this.calVals(P, st, sch, today, todayIso));
+    if (out.vLog) Object.assign(out, this.logVals(P, st, hoursBy, curN, todayIso, hoursReal, plannedSessions));
+    if (out.vEval) Object.assign(out, this.evalVals(P, st, ci, hoursBy));
+    if (out.vQs) Object.assign(out, this.qVals(P, st));
+    if (out.vPort) Object.assign(out, this.portVals(P, st, compDone));
+    if (out.vBud) Object.assign(out, this.budVals(P, st));
+    if (out.vProg) Object.assign(out, this.progVals(P, st));
+    if (out.vData) Object.assign(out, this.dataVals(P, st));
+    return out;
+  }
+
+  roadVals(P, st, ci, mi) {
+    let idx = 0;
+    const phases = P.phases.map((ph, pi) => ({
+      name: ph.name, num: 'Fase ' + (pi + 1),
+      mods: ph.modules.map(id => {
+        const x = mi[id], m = x.m, c = this.stc(x.status), left = (idx++) % 2 === 0;
+        return { num: x.num, name: m.name, short: m.short, hours: m.hours, cyclesLabel: m.cycles.length > 1 ? 'Ciclos ' + m.cycles[0] + '–' + m.cycles[m.cycles.length - 1] : 'Ciclo ' + m.cycles[0], deliverable: m.deliverable,
+          bar: this.pct(x.done, x.total) + '%', pctLabel: this.pct(x.done, x.total) + '%', status: x.status, stBg: c.bg, stFg: c.fg,
+          nodeBg: x.status === 'Aprobado' ? 'var(--green)' : x.status === 'En curso' ? 'var(--blue)' : 'var(--surface)', nodeFg: x.status === 'Pendiente' ? 'var(--muted)' : '#fff', nodeText: x.status === 'Aprobado' ? '✓' : String(id),
+          go: () => this.go('modules', { modId: id, cycleN: m.cycles[0] }),
+          cycles: m.cycles.map(n => { const y = ci[n], cc = this.stc(y.status); return { n, label: 'C' + n, title: y.c.title, prog: y.done + '/' + y.total, status: y.status, dot: y.status === 'Aprobado' ? 'var(--green)' : y.status === 'En curso' ? 'var(--blue)' : y.status === 'Requiere refuerzo' ? 'var(--amber)' : 'var(--line)', stFg: cc.fg, go: () => this.openCycle(n) }; })
+        };
+      })
+    }));
+    return { phases };
+  }
+
+  modVals(P, st, ci, mi, hoursBy) {
+    const s = this.state, m = P.modules.find(x => x.id === s.modId) || P.modules[0];
+    const cycleN = m.cycles.includes(s.cycleN) ? s.cycleN : m.cycles[0];
+    const x = mi[m.id], y = ci[cycleN], c = y.c, stc = this.stc(y.status);
+    const modTabs = P.modules.map(mm => { const on = mm.id === m.id, st2 = mi[mm.id].status; return { label: String(mm.id).padStart(2, '0'), title: mm.short, bg: on ? 'var(--primary)' : 'var(--surface)', fg: on ? 'var(--onPrimary)' : 'var(--ink)', mark: st2 === 'Aprobado' ? ' ✓' : '', go: () => this.setState({ modId: mm.id, cycleN: mm.cycles[0] }) }; });
+    const cycTabs = m.cycles.map(n => { const on = n === cycleN; return { label: 'Ciclo ' + n, sub: ci[n].c.title, prog: ci[n].done + '/' + ci[n].total, bg: on ? 'var(--surface)' : 'transparent', border: on ? 'var(--line)' : 'transparent', fg: on ? 'var(--ink)' : 'var(--muted)', go: () => this.setState({ cycleN: n }) }; });
+    const note = st.notes[cycleN] || {};
+    const p = m.project || {};
+    const ev = y.ev;
+    const totalMin = P.mockInterview.reduce((a, r) => a + parseInt(r[0]), 0);
+    return {
+      modTabs, cycTabs,
+      mod: { num: x.num, name: m.name, short: m.short, hours: m.hours, cyclesLabel: m.cycles.length > 1 ? 'Ciclos ' + m.cycles.join(', ') : 'Ciclo ' + m.cycles[0], deliverable: m.deliverable, hasNote: !!m.note, note: m.note, bar: this.pct(x.done, x.total) + '%', done: x.done, total: x.total, criteria: m.criteria, status: x.status },
+      cyc: { n: cycleN, title: c.title, hours: c.hours, done: y.done, total: y.total, bar: this.pct(y.done, y.total) + '%', status: y.status, stBg: stc.bg, stFg: stc.fg,
+        hasPractice: !!c.practice, practice: c.practice, hasPlan: !!c.plan, plan: c.plan, realHours: hoursBy[cycleN] || 0, grade: ev.grade == null ? '—' : ev.grade,
+        topics: c.topicItems.map(t => ({ id: t.id, text: t.text.replace(/`/g, ''), links: ((window.TOPIC_RESOURCES || {})[t.id] || []), hasLinks: (((window.TOPIC_RESOURCES || {})[t.id] || []).length > 0), done: !!st.checks[t.id], toggle: this.toggleCheck(t.id), deco: st.checks[t.id] ? 'line-through' : 'none', op: st.checks[t.id] ? .6 : 1 })),
+        markAll: () => this.upd(z => { c.topicItems.forEach(t => z.checks[t.id] = true); }), goEval: () => this.go('eval', { evalN: cycleN }), goLog: () => this.go('log', { draft: Object.assign(this.blankDraft(cycleN), { cycle: cycleN }) }) },
+      note: { notes: note.notes || '', doubts: note.doubts || '', repo: note.repo || '', evidence: note.evidence || '', setNotes: this.field(['notes', cycleN, 'notes']), setDoubts: this.field(['notes', cycleN, 'doubts']), setRepo: this.field(['notes', cycleN, 'repo']), setEvidence: this.field(['notes', cycleN, 'evidence']), hasRepo: /^https?:\/\//.test(note.repo || '') },
+      hasSessions: !!m.sessions, sessions: (m.sessions || []).map(r => ({ a: r[0], b: r[1], c: r[2] })),
+      hasSources: m.sources.length > 0, sourcesTitle: m.sourcesTitle || 'Fuentes', hasSourcesNote: !!m.sourcesNote, sourcesNote: m.sourcesNote,
+      sources: m.sources.map(r => ({ n: r.n, u: r.u, p: r.p, use: r.use, hasUse: !!r.use, host: r.u.replace(/^https?:\/\/(www\.)?/, '').split('/')[0] })),
+      hasProject: !!m.project, project: { title: p.title, hasDesc: !!p.desc, desc: p.desc, hasItems: !!p.items, items: p.items || [], hasLinks: !!p.links, links: (p.links || []).map(l => ({ n: l[0], u: l[1] })), hasVisual: !!p.visual, visual: p.visual, hasPractice: !!p.practice, practice: p.practice },
+      hasEr: !!m.er, er: m.er ? { entities: m.er.entities.map(e => ({ name: e.name, fields: e.fields.map(f => ({ n: f[0], t: f[1], k: f[2], hasK: !!f[2] })) })), relations: m.er.relations.map(r => ({ a: r[0], card: r[1], b: r[2], verb: r[3] })) } : {},
+      hasArch: !!m.arch, arch: m.arch ? { note: m.arch.note, layers: m.arch.layers.map((l, i) => ({ n: l[0], d: l[1], hasLink: i > 0, link: i === 1 ? m.arch.firstLink : '' })) } : {},
+      hasReq: !!m.requirements, reqs: (m.requirements || []).map(r => { const mvp = r[2].indexOf('MVP') === 0; return { a: r[0], b: r[1], c: r[2], bg: mvp ? 'var(--blueSoft)' : 'var(--surface2)', fg: mvp ? 'var(--blueInk)' : 'var(--muted)' }; }),
+      hasModVisual: !!m.visual, modVisual: m.visual,
+      hasTech: !!m.techItems, techItems: (m.techItems || []).map(t => ({ text: t.text, done: !!st.checks[t.id], toggle: this.toggleCheck(t.id) })), techDone: (m.techItems || []).filter(t => st.checks[t.id]).length, techTotal: (m.techItems || []).length,
+      hasPlanNote: !!m.planNote, planNote: m.planNote,
+      hasMock: m.id === 9, mock: P.mockInterview.map(r => ({ t: r[0], a: r[1], w: (parseInt(r[0]) / totalMin * 100) + '%' })), goQs: () => this.go('questions')
+    };
+  }
+
+  calVals(P, st, sch, today, todayIso) {
+    const s = this.state, isMobile = s.w < 700;
+    const md = new Date(today.getFullYear(), today.getMonth() + s.calOffset, 1);
+    const first = this.addDays(md, -((md.getDay() + 6) % 7));
+    const weeks = [];
+    for (let w = 0; w < 6; w++) {
+      const days = [];
+      for (let d = 0; d < 7; d++) {
+        const dt = this.addDays(first, w * 7 + d), inf = this.dayInfo(st, sch, dt), iso = this.iso(dt);
+        let bg = 'transparent', fg = 'var(--muted)', tag = '', click = null, title = '';
+        if (inf.type === 'day') { bg = 'var(--daySoft)'; tag = isMobile ? 'D' : 'Diurno'; title = 'Turno diurno'; }
+        else if (inf.type === 'night') { bg = 'var(--nightSoft)'; tag = isMobile ? 'N' : 'Nocturno'; title = 'Turno nocturno'; }
+        else if (inf.type === 'rec') { bg = 'var(--surface2)'; tag = isMobile ? 'R' : 'Recuperación'; title = 'Recuperación'; }
+        else if (inf.type === 'study') {
+          if (inf.skipped) { bg = 'var(--amberSoft)'; fg = 'var(--amber)'; tag = isMobile ? 'Apl.' : 'Aplazada'; title = 'Jornada aplazada. Clic para reactivar.'; }
+          else if (inf.session) { bg = 'var(--greenSoft)'; fg = 'var(--green)'; tag = isMobile ? 'J' + inf.session.j : 'C' + inf.session.cycle + ' · J' + inf.session.j; title = 'Ciclo ' + inf.session.cycle + ', jornada ' + inf.session.j + '. Clic para aplazar.'; }
+          else { bg = 'var(--surface)'; tag = 'Libre'; title = 'Día libre'; }
+          if (inf.session || inf.skipped) click = () => this.upd(z => { if (z.skipped[iso]) delete z.skipped[iso]; else z.skipped[iso] = true; });
+        }
+        days.push({ num: dt.getDate(), bg, fg, tag, title, click, cursor: click ? 'pointer' : 'default', op: dt.getMonth() === md.getMonth() ? 1 : .35, border: iso === todayIso ? '2px solid var(--blue)' : '1px solid var(--line)', weight: iso === todayIso ? 700 : 500 });
+      }
+      if (w === 5 && days[0].op < 1) break;
+      weeks.push({ days });
+    }
+    const last = sch.list[sch.list.length - 1];
+    const future = sch.list.filter(e => e.iso >= todayIso).slice(0, 10).map(e => ({ label: this.fmt(e.iso, { weekday: 'long', day: 'numeric', month: 'long' }), tag: 'Ciclo ' + e.cycle + ' · jornada ' + e.j }));
+    const posOptions = []; for (let i = 1; i <= 21; i++) { const t = this.typeAt(i); posOptions.push({ v: String(i), l: 'Día ' + i + ' — ' + (t === 'day' ? 'turno diurno' : t === 'night' ? 'turno nocturno' : t === 'rec' ? 'recuperación' : 'estudio') }); }
+    const strip = []; for (let i = 1; i <= 21; i++) { const t = this.typeAt(i); strip.push({ n: i, bg: t === 'day' ? 'var(--daySoft)' : t === 'night' ? 'var(--nightSoft)' : t === 'rec' ? 'var(--surface2)' : 'var(--greenSoft)', fg: t === 'study' ? 'var(--green)' : 'var(--muted)', t: t === 'day' ? 'D' : t === 'night' ? 'N' : t === 'rec' ? 'R' : 'E' }); }
+    return {
+      startDate: st.startDate, setStart: (e) => { const v = e.target.value; if (v) this.upd(z => { z.startDate = v; }); }, startPos: String(st.startPos), setPos: (e) => { const v = Number(e.target.value); this.upd(z => { z.startPos = v; }); }, posOptions,
+      calTitle: md.toLocaleDateString('es-CO', { month: 'long', year: 'numeric' }), prevMonth: () => this.setState({ calOffset: s.calOffset - 1 }), nextMonth: () => this.setState({ calOffset: s.calOffset + 1 }), thisMonth: () => this.setState({ calOffset: 0 }),
+      weekdays: isMobile ? ['L', 'M', 'X', 'J', 'V', 'S', 'D'] : ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'], weeks, cellH: isMobile ? '54px' : '78px',
+      endLabel: last ? this.fmt(last.iso, { day: 'numeric', month: 'long', year: 'numeric' }) : '—', firstLabel: sch.list[0] ? this.fmt(sch.list[0].iso, { day: 'numeric', month: 'long', year: 'numeric' }) : '—',
+      skippedCount: Object.keys(st.skipped).length, clearSkips: () => this.upd(z => { z.skipped = {}; }), future, hasFuture: future.length > 0, strip, pattern: P.cyclePattern, restNote: P.rest.note
+    };
+  }
+
+  blankDraft(cyc) { return { date: this.iso(new Date()), cycle: cyc, j: 1, topics: '', hours: 4, evidence: '', doubts: '' }; }
+  logVals(P, st, hoursBy, curN, todayIso, hoursReal, plannedSessions) {
+    const s = this.state, d = s.draft || this.blankDraft(curN);
+    const setD = (k, num) => (e) => { const v = num ? e.target.value : e.target.value; this.setState(x => ({ draft: Object.assign({}, x.draft || this.blankDraft(curN), { [k]: v }) })); };
+    const max = Math.max(20, ...P.cycles.map(c => hoursBy[c.n] || 0));
+    const logs = st.logs.slice().sort((a, b) => (b.date + b.id).localeCompare(a.date + a.id)).map(l => ({ date: this.fmt(l.date, { day: 'numeric', month: 'short', year: 'numeric' }), cj: 'C' + l.cycle + ' · J' + l.j, topics: l.topics || '—', hours: l.hours, evidence: l.evidence || '', hasEvidence: !!l.evidence, isLink: /^https?:\/\//.test(l.evidence || ''), doubts: l.doubts || '—', del: () => this.upd(z => { z.logs = z.logs.filter(x => x.id !== l.id); }) }));
+    return {
+      draft: { date: d.date, cycle: String(d.cycle), j: String(d.j), topics: d.topics, hours: d.hours, evidence: d.evidence, doubts: d.doubts },
+      setDate: setD('date'), setCycle: setD('cycle'), setJ: setD('j'), setTopics: setD('topics'), setHours: setD('hours', true), setEvidence: setD('evidence'), setDoubts: setD('doubts'),
+      cycleOpts: P.cycles.map(c => ({ v: String(c.n), l: 'Ciclo ' + c.n + ' — ' + c.title })), jOpts: [1, 2, 3, 4, 5].map(n => ({ v: String(n), l: 'Jornada ' + n })),
+      addLog: () => { const h = Number(d.hours); if (!d.date || !(h > 0)) { this.say('Indica la fecha y las horas reales.'); return; } this.upd(z => { z.logs.push({ id: Date.now().toString(36), date: d.date, cycle: Number(d.cycle), j: Number(d.j), topics: d.topics, hours: h, evidence: d.evidence, doubts: d.doubts }); }); this.setState({ draft: Object.assign(this.blankDraft(Number(d.cycle)), { j: Math.min(5, Number(d.j) + 1) }) }); this.say('Jornada registrada'); },
+      logs, hasLogs: logs.length > 0, noLogs: logs.length === 0, logCount: logs.length,
+      bars: P.cycles.map(c => { const h = hoursBy[c.n] || 0; return { n: c.n, h, height: (h / max * 100) + '%', plan: (20 / max * 100) + '%', color: h >= 20 ? 'var(--green)' : 'var(--blue)', title: 'Ciclo ' + c.n + ': ' + h + ' h de 20' }; }),
+      hoursReal, hoursPlanned: plannedSessions * 4, hoursLeft: Math.max(0, 400 - hoursReal), avg: st.logs.length ? Math.round(hoursReal / st.logs.length * 10) / 10 : 0
+    };
+  }
+
+  evalVals(P, st, ci, hoursBy) {
+    const s = this.state, n = s.evalN, y = ci[n], ev = y.ev, e = ev.e, m = P.modules.find(x => x.id === y.c.module);
+    const rows = P.evaluation.criteria.map(c => { const v = e[c.k]; const has = v !== undefined && v !== ''; return { k: c.k, n: c.n, w: c.w + '%', val: has ? v : '', set: this.field(['evals', n, c.k], true), bar: has ? Math.min(100, Number(v)) + '%' : '0%', contrib: has ? (Math.round(Number(v) * c.w / 10) / 10) + ' pts' : '—', barBg: c.k === 'solving' && has && Number(v) < 70 ? 'var(--amber)' : 'var(--blue)' }; });
+    let verdict = 'Completa los cinco criterios (0–100) para calcular la nota.';
+    if (ev.status === 'Aprobado') verdict = 'Cumple el criterio sugerido para avanzar: nota ≥ 80 y resolución independiente ≥ 70.';
+    if (ev.status === 'Requiere refuerzo') { const r = []; if (ev.grade < 80) r.push('la nota total es ' + ev.grade + ' (mínimo 80)'); if (Number(e.solving) < 70) r.push('la resolución independiente es ' + e.solving + ' (mínimo 70)'); verdict = 'Aún no alcanza el umbral: ' + r.join(' y ') + '. Identifica debilidades, practica y reevalúa.'; }
+    const sc = this.stc(ev.status);
+    const fl = (k, label, multi, ph) => ({ k, label, val: e[k] || '', set: this.field(['evals', n, k]), multi, ph: ph || '' });
+    return {
+      evalCycles: P.cycles.map(c => { const on = c.n === n, x = ci[c.n], g = x.ev.grade; const cc = this.stc(x.ev.status); return { label: String(c.n), grade: g == null ? '' : String(Math.round(g)), bg: on ? 'var(--primary)' : cc.bg, fg: on ? 'var(--onPrimary)' : cc.fg, go: () => this.setState({ evalN: c.n }), title: 'Ciclo ' + c.n + ': ' + x.ev.status }; }),
+      ev: { n, title: y.c.title, modName: 'Módulo ' + String(m.id).padStart(2, '0') + ' · ' + m.short, rows, grade: ev.grade == null ? '—' : ev.grade, gradeBar: ev.grade == null ? '0%' : ev.grade + '%', status: ev.status, stBg: sc.bg, stFg: sc.fg, verdict, real: hoursBy[n] || 0, criteria: m.criteria, topics: y.done + '/' + y.total,
+        dateVal: e.date || '', setDate: this.field(['evals', n, 'date']),
+        fields: [fl('resource', 'Recurso o curso utilizado', false, 'Ej.: JavaScript Moderno, secciones 1–4'), fl('evidence', 'Repositorio / evidencia', false, 'https://github.com/…'), fl('exercise', 'Ejercicio independiente realizado', false, '')],
+        long: [fl('mastered', 'Temas dominados', true), fl('reinforce', 'Temas por reforzar', true), fl('feedback', 'Retroalimentación', true), fl('next', 'Próximo objetivo', true)],
+        clear: () => this.upd(z => { delete z.evals[n]; }) },
+      formula: P.evaluation.formula, rule: P.evaluation.rule, evalIntro: P.evaluation.intro,
+      evalSummary: P.cycles.map(c => { const x = ci[c.n], cc = this.stc(x.ev.status); return { n: c.n, title: c.title, grade: x.ev.grade == null ? '—' : x.ev.grade, solving: x.ev.e.solving === undefined || x.ev.e.solving === '' ? '—' : x.ev.e.solving, status: x.ev.status, stBg: cc.bg, stFg: cc.fg, go: () => this.setState({ evalN: c.n }) }; })
+    };
+  }
+
+  qVals(P, st) {
+    const s = this.state, showKey = this.props.showKeyPoints !== false;
+    const q = s.qSearch.trim().toLowerCase();
+    const filtered = P.questions.filter(x => (s.qCat === 'all' || x.cat === s.qCat) && (s.qStatus === 'all' || (s.qStatus === 'todo' && !st.qs[x.id]) || st.qs[x.id] === s.qStatus) && (!q || x.q.toLowerCase().includes(q)));
+    const mark = (id, v) => () => this.upd(z => { if (z.qs[id] === v) delete z.qs[id]; else z.qs[id] = v; });
+    const lab = id => st.qs[id] === 'ok' ? 'Dominada' : st.qs[id] === 'review' ? 'Repasar' : 'Por practicar';
+    const cats = [{ id: 'all', name: 'Todas', items: P.questions }].concat(P.questionCats);
+    const pq = filtered.length ? filtered[s.pIdx % filtered.length] : null;
+    const next = () => this.setState({ pIdx: (s.pIdx + 1) % Math.max(1, filtered.length), pReveal: false, pAnswer: '' });
+    return {
+      qIntro: P.questionsIntro, showKey,
+      qCats: cats.map(c => { const on = s.qCat === c.id; const ok = c.items.filter(x => st.qs[x.id] === 'ok').length; return { name: c.name, count: ok + '/' + c.items.length, bg: on ? 'var(--primary)' : 'var(--surface)', fg: on ? 'var(--onPrimary)' : 'var(--ink)', go: () => this.setState({ qCat: c.id, pIdx: 0, pReveal: false }) }; }),
+      qStatusOpts: [['all', 'Todas'], ['todo', 'Por practicar'], ['review', 'Repasar'], ['ok', 'Dominadas']].map(o => ({ v: o[0], l: o[1] })), qStatus: s.qStatus, setQStatus: (e) => this.setState({ qStatus: e.target.value, pIdx: 0 }),
+      qSearch: s.qSearch, setQSearch: (e) => this.setState({ qSearch: e.target.value, pIdx: 0 }),
+      qCount: filtered.length, qEmpty: filtered.length === 0,
+      practiceOn: s.practice, listOn: !s.practice, setList: () => this.setState({ practice: false }), setPractice: () => this.setState({ practice: true, pReveal: false, pAnswer: '' }),
+      listBg: !s.practice ? 'var(--surface)' : 'transparent', pracBg: s.practice ? 'var(--surface)' : 'transparent', listW: !s.practice ? 600 : 500, pracW: s.practice ? 600 : 500,
+      qList: filtered.map(x => { const l = lab(x.id), c = this.stc(l), open = !!s.open[x.id]; return { q: x.q, a: x.a, cat: x.catName, open: open && showKey, toggleLabel: open ? 'Ocultar puntos clave' : 'Ver puntos clave', toggle: () => this.setState(z => ({ open: Object.assign({}, z.open, { [x.id]: !z.open[x.id] }) })), status: l, stBg: c.bg, stFg: c.fg, markOk: mark(x.id, 'ok'), markReview: mark(x.id, 'review'), okBg: st.qs[x.id] === 'ok' ? 'var(--greenSoft)' : 'var(--surface)', okFg: st.qs[x.id] === 'ok' ? 'var(--green)' : 'var(--ink)', rvBg: st.qs[x.id] === 'review' ? 'var(--amberSoft)' : 'var(--surface)', rvFg: st.qs[x.id] === 'review' ? 'var(--amber)' : 'var(--ink)' }; }),
+      hasPq: !!pq, pq: pq ? { q: pq.q, a: pq.a, cat: pq.catName, pos: ((s.pIdx % filtered.length) + 1) + ' de ' + filtered.length, status: lab(pq.id) } : {},
+      pReveal: s.pReveal && showKey, pHidden: !s.pReveal && showKey, reveal: () => this.setState({ pReveal: true }), pAnswer: s.pAnswer, setPAnswer: (e) => this.setState({ pAnswer: e.target.value }),
+      rateOk: () => { if (pq) this.upd(z => { z.qs[pq.id] = 'ok'; }); next(); }, rateReview: () => { if (pq) this.upd(z => { z.qs[pq.id] = 'review'; }); next(); }, skipQ: next,
+      shuffle: () => this.setState({ pIdx: Math.floor(Math.random() * Math.max(1, filtered.length)), pReveal: false, pAnswer: '' }),
+      mock: P.mockInterview.map(r => ({ t: r[0], a: r[1], w: (parseInt(r[0]) / 90 * 100) + '%' })),
+      practicePlatforms: P.modules[8].sources.map(r => ({ n: r.n, u: r.u, use: r.use }))
+    };
+  }
+
+  portVals(P, st, compDone) {
+    const statuses = ['No iniciado', 'En desarrollo', 'Publicado'];
+    return {
+      projects: P.portfolio.map(p => { const d = st.portfolio[p.id] || {}, checks = d.checks || {}, status = d.status || 'No iniciado', c = this.stc(status), done = P.portfolioReq.filter((r, i) => checks[i]).length; return {
+        n: p.n, skills: p.skills, module: 'Módulo ' + String(p.module).padStart(2, '0'), status, stBg: c.bg, stFg: c.fg, statusOpts: statuses.map(x => ({ v: x, l: x })), setStatus: this.field(['portfolio', p.id, 'status']),
+        repo: d.repo || '', setRepo: this.field(['portfolio', p.id, 'repo']), demo: d.demo || '', setDemo: this.field(['portfolio', p.id, 'demo']), notes: d.notes || '', setNotes: this.field(['portfolio', p.id, 'notes']),
+        hasRepoLink: /^https?:\/\//.test(d.repo || ''), hasDemoLink: /^https?:\/\//.test(d.demo || ''), done, total: P.portfolioReq.length, bar: this.pct(done, P.portfolioReq.length) + '%',
+        reqs: P.portfolioReq.map((r, i) => ({ text: r, done: !!checks[i], toggle: () => this.upd(z => { z.portfolio[p.id] = z.portfolio[p.id] || {}; z.portfolio[p.id].checks = z.portfolio[p.id].checks || {}; z.portfolio[p.id].checks[i] = !z.portfolio[p.id].checks[i]; }) })),
+        go: () => this.go('modules', { modId: p.module, cycleN: P.modules[p.module - 1].cycles[0] }) }; }),
+      comps: P.competencies.map((c, i) => ({ text: c, done: !!st.checks['comp-' + (i + 1)], toggle: this.toggleCheck('comp-' + (i + 1)) })), compDone, compTotal: P.competencies.length, compBar: this.pct(compDone, P.competencies.length) + '%', compNote: P.competenciesNote,
+      jobs: P.jobs, jobLinks: P.jobs.platforms.map(l => ({ n: l[0], u: l[1] }))
+    };
+  }
+
+  budVals(P, st) {
+    const b = st.budget; let coursesTotal = 0, nSel = 0;
+    const courses = P.budget.courses.map(c => { const price = b.prices[c.id] !== undefined ? b.prices[c.id] : c.price; const sel = b.sel[c.id] !== undefined ? b.sel[c.id] : c.sel; if (sel) { coursesTotal += Number(price) || 0; nSel++; } return { n: c.n, u: c.u, hasU: !!c.u, noU: !c.u, when: c.when, price, sel, setPrice: this.field(['budget', 'prices', c.id], true), toggle: () => this.upd(z => { z.budget.sel[c.id] = !sel; }), op: sel ? 1 : .6 }; });
+    const ex = b.extras || {}, labels = { equipo: 'Equipo', internet: 'Internet', hosting: 'Hosting y dominio', mentorias: 'Mentorías' };
+    const extras = Object.keys(labels).map(k => ({ label: labels[k], val: ex[k] || 0, set: this.field(['budget', 'extras', k], true) }));
+    const extrasTotal = extras.reduce((a, x) => a + (Number(x.val) || 0), 0), total = coursesTotal + extrasTotal, ref = Number(b.reference) || 0, mx = Math.max(total, ref, 1);
+    return {
+      budgetIntro: P.budget.intro, courses, extras, nSel, reference: b.reference, setReference: this.field(['budget', 'reference'], true),
+      coursesTotal: this.cop(coursesTotal), extrasTotal: this.cop(extrasTotal), grandTotal: this.cop(total), refLabel: this.cop(ref), diff: this.cop(Math.abs(ref - total)), diffLabel: ref >= total ? 'Diferencia frente a la referencia' : 'Exceso sobre la referencia',
+      totalBar: (total / mx * 100) + '%', refBar: (ref / mx * 100) + '%', courseBar: (coursesTotal / mx * 100) + '%',
+      scenarios: P.budget.scenarios, calcNote: P.budget.calcNote,
+      platforms: P.platforms.map(p => ({ n: p[0], u: p[1], cost: p[2], rec: p[3] })), purchaseIntro: P.purchase.intro, purchase: P.purchase.items.map(p => ({ n: p[0], u: p[1], d: p[2] })), purchaseNote: P.purchase.note
+    };
+  }
+
+  progVals(P, st) {
+    const s = this.state, tabs = [['proposito', 'Propósito'], ['ritmo', 'Ritmo y método'], ['stack', 'Stack y malla'], ['crono', 'Cronograma'], ['ia', 'Tutor IA'], ['perfil', 'Perfil esperado']];
+    const t = s.guideTab;
+    return {
+      gTabs: tabs.map(x => ({ label: x[1], bg: t === x[0] ? 'var(--primary)' : 'var(--surface)', fg: t === x[0] ? 'var(--onPrimary)' : 'var(--ink)', go: () => this.setState({ guideTab: x[0] }) })),
+      gProp: t === 'proposito', gRitmo: t === 'ritmo', gStack: t === 'stack', gCrono: t === 'crono', gIa: t === 'ia', gPerfil: t === 'perfil',
+      meta: P.meta, purposeIntro: P.purpose.intro,
+      outcomes: P.purpose.outcomes.map((o, i) => ({ text: o, done: !!st.checks['out-' + (i + 1)], toggle: this.toggleCheck('out-' + (i + 1)) })),
+      beforeInvest: P.beforeInvest.map(b => ({ t: b.t, hasLinks: !!b.links, links: (b.links || []).map(l => ({ n: l[0], u: l[1] })) })),
+      restRows: P.rest.rows.map(r => ({ a: r[0], b: r[1], c: r[2], bg: r[3] === 'day' ? 'var(--daySoft)' : r[3] === 'night' ? 'var(--nightSoft)' : 'var(--greenSoft)' })), restTotal: P.rest.total, restNote: P.rest.note, restNote2: P.rest.note2,
+      periods: P.rest.periods.map(p => ({ a: p[0], h: p[1], w: (p[1] / 435 * 100) + '%' })),
+      method: P.method.rows.map(r => ({ time: r[0], act: r[1], min: r[2] + ' min', w: (r[2] / 240 * 100) + '%' })), methodNote: P.method.note,
+      stack: P.stack.map(x => ({ n: x[0], d: x[1] })), stackNote: P.stackNote, curriculumNote: P.curriculumNote,
+      malla: P.modules.map(m => ({ name: m.malla, cycles: m.cycles.length > 1 ? m.cycles[0] + '–' + m.cycles[m.cycles.length - 1] : String(m.cycles[0]), hours: m.hours, del: m.deliverable, go: () => this.go('modules', { modId: m.id, cycleN: m.cycles[0] }) })),
+      schedule: P.schedule.map(r => ({ n: r[0], days: r[1], t: r[2], h: r[3], w: (r[3] / 400 * 100) + '%', go: () => this.openCycle(r[0]) })), cyclePattern: P.cyclePattern,
+      milestones: P.milestones.map(m => ({ a: m[0], b: m[1] })), milestonesNote: P.milestonesNote,
+      aiIntro: P.ai.intro, prompt: P.ai.prompt, copyPrompt: () => { const done = () => this.say('Prompt copiado'); try { navigator.clipboard.writeText(P.ai.prompt).then(done, () => this.say('Selecciona el texto y cópialo manualmente')); } catch (e) { this.say('Selecciona el texto y cópialo manualmente'); } },
+      profile: P.profile.map(p => ({ a: p[0], lvl: p[1], s1: 'var(--blue)', s2: p[2] >= 2 ? 'var(--blue)' : 'var(--surface2)', s3: p[2] >= 3 ? 'var(--blue)' : 'var(--surface2)' })), profileNote: P.profileNote
+    };
+  }
+
+  dataVals(P, st) {
+    const s = this.state;
+    return {
+      exportJson: () => { const blob = new Blob([JSON.stringify({ app: 'ruta-full-stack-junior', exportedAt: new Date().toISOString(), data: st }, null, 2)], { type: 'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'progreso-ruta-fullstack-' + this.iso(new Date()) + '.json'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); this.say('Respaldo exportado'); },
+      importFile: (e) => { const f = e.target.files && e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => { try { const j = JSON.parse(r.result); const d = j.data || j; if (!d || typeof d !== 'object' || !('checks' in d)) throw new Error('x'); this.upd(z => { Object.keys(z).forEach(k => delete z[k]); Object.assign(z, this.defaults(), d); }); this.say('Progreso importado'); } catch (err) { this.say('El archivo no es un respaldo válido'); } }; r.readAsText(f); e.target.value = ''; },
+      askReset: () => this.setState({ confirmReset: true }), cancelReset: () => this.setState({ confirmReset: false }), confirmReset: s.confirmReset, noConfirm: !s.confirmReset,
+      doReset: () => { const theme = st.theme; this.upd(z => { Object.keys(z).forEach(k => delete z[k]); Object.assign(z, this.defaults(), { theme }); }); this.setState({ confirmReset: false, draft: null }); this.say('Progreso reiniciado'); },
+      stats: [['Temas y checklists marcados', Object.keys(st.checks).length], ['Jornadas registradas', st.logs.length], ['Ciclos con evaluación', Object.keys(st.evals).length], ['Preguntas marcadas', Object.keys(st.qs).length], ['Jornadas aplazadas', Object.keys(st.skipped).length]].map(x => ({ a: x[0], b: x[1] })),
+      storageOk: s.storageOk
+    };
+  }
+}
+</script>
+</body>
+</html>

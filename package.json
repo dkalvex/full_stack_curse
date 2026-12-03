@@ -1,0 +1,13 @@
+{
+  "name": "full-stack-curse",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "serve": "python3 -m http.server 8080 --bind 127.0.0.1",
+    "test:e2e": "playwright test",
+    "test:links": "node scripts/check-links.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2"
+  }
+}
